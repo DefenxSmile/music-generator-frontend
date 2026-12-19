@@ -10,12 +10,11 @@ import Button from "@/components/ui/Button";
 import { apiErrorMessage } from "@/requests/api-error";
 import { generationQuoteQueryOptions } from "@/requests/billing-query";
 import { cn } from "@/utils/cn";
-import { creditsLabel } from "@/utils/credits";
 import { DOWNLOAD_OFFER } from "@/utils/download-offer";
 import { PRICING_PLANS } from "@/utils/pricing-plans";
 import { isAuthenticated, isLoggedOut, showAccountChrome } from "@/utils/session-status";
 
-/** The three preview tariffs. The page, create paywall, and download salvage offer reuse this block. */
+/** The three tariffs. The page, create paywall, and download offer reuse this block. */
 export function PlansOffer({
   titleId,
   titleAs = "h1",
@@ -49,29 +48,14 @@ export function PlansOffer({
     <>
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
-          {offer ? <p className="lp-eyebrow">Только сейчас</p> : null}
-          <Title
-            id={titleId}
-            className={cn("lp-section-title text-text-primary", offer && "mt-2")}
-          >
-            {offer ? "Скачайте песню со скидкой" : "Тарифы"}
+          <Title id={titleId} className="lp-section-title text-text-primary">
+            {offer ? "Скачайте эту песню" : "Тарифы"}
           </Title>
-          <p className="lp-body mt-2 max-w-xl">
-            {offer
-              ? "Те же тарифы, пакет — по специальной цене один раз. Остальные без изменений."
-              : "Платите за генерации, а не за подписку на год. Начните с одной песни."}
-          </p>
         </div>
         {toolbar}
       </div>
-      {showAccountChrome(status, signedIn) ? (
-        quote.isError ? (
-          <p className="mt-3 text-sm text-text-primary">{apiErrorMessage(quote.error)}</p>
-        ) : (
-          <p className={cn("mt-3 text-sm text-text-dim", quote.data ? undefined : "invisible")}>
-            На балансе {creditsLabel(quote.data?.balance ?? 0)}.
-          </p>
-        )
+      {showAccountChrome(status, signedIn) && quote.isError ? (
+        <p className="mt-3 text-sm text-text-primary">{apiErrorMessage(quote.error)}</p>
       ) : null}
 
       <div className="mt-8 grid gap-4 lg:grid-cols-3">
@@ -89,11 +73,11 @@ export function PlansOffer({
               <div className="flex items-center justify-between gap-3">
                 <h2 className="text-base font-medium text-text-primary">{plan.name}</h2>
                 {deal ? (
-                  <span className="shrink-0 rounded-full bg-accent/15 px-2 py-0.5 text-[0.65rem] tracking-[0.08em] text-accent uppercase">
+                  <span className="shrink-0 rounded-full bg-accent/15 px-2 py-0.5 text-xs font-medium text-accent">
                     −50%
                   </span>
                 ) : plan.highlighted ? (
-                  <span className="shrink-0 rounded-full bg-accent/15 px-2 py-0.5 text-[0.65rem] tracking-[0.08em] text-accent uppercase">
+                  <span className="shrink-0 rounded-full bg-accent/15 px-2 py-0.5 text-xs font-medium text-accent">
                     Популярный
                   </span>
                 ) : null}
@@ -119,7 +103,7 @@ export function PlansOffer({
                   <li key={feature} className="flex items-start gap-2">
                     <Check
                       aria-hidden
-                      className="mt-0.5 size-4 shrink-0 text-accent/70"
+                      className="mt-0.5 size-4 shrink-0 text-text-dim"
                       strokeWidth={1.75}
                     />
                     <span className="text-sm leading-relaxed text-text-muted">{feature}</span>
@@ -135,18 +119,11 @@ export function PlansOffer({
                   onClick={() => choose(plan.id)}
                 >
                   {chosen
-                    ? deal
-                      ? "Предложение принято"
-                      : "Тариф выбран"
+                    ? "Выбрано"
                     : deal
                       ? "Забрать со скидкой"
                       : "Выбрать тариф"}
                 </Button>
-                {chosen ? (
-                  <p className="mt-3 text-sm leading-relaxed text-text-dim">
-                    Оплата ещё не подключена. Списание не начнётся.
-                  </p>
-                ) : null}
               </div>
             </article>
           );
@@ -159,9 +136,6 @@ export function PlansOffer({
           </Button>
         </div>
       ) : null}
-      <p className="mt-6 max-w-3xl text-sm leading-relaxed text-text-dim">
-        Оплата в рублях. Выбор тарифа пока ничего не списывает.
-      </p>
     </>
   );
 }

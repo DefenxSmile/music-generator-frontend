@@ -18,7 +18,7 @@ export function VocalGenderPicker({
 }) {
   return (
     <div className="px-3.5 pb-3 pt-0.5">
-      <p className="lp-kicker">Голос</p>
+      <p className="lp-composer-label">Голос</p>
       <div role="group" aria-label="Голос" className="lp-segment mt-2">
         {OPTIONS.map((option) => {
           const selected = value === option.value;

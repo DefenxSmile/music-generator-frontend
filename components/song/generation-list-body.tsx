@@ -7,6 +7,7 @@ import Button from "@/components/ui/Button";
 import { apiErrorMessage } from "@/requests/api-error";
 import type { Generation } from "@/types/generation";
 import { createWorkspaceHref } from "@/utils/generation-href";
+import { visibleGenerations } from "@/utils/generation-status";
 
 export function GenerationListBody({
   query,
@@ -29,11 +30,11 @@ export function GenerationListBody({
     return <p className="px-4 py-6 text-sm text-text-primary">{apiErrorMessage(query.error)}</p>;
   }
 
-  const items = (query.data ?? []).slice(0, limit);
+  const items = visibleGenerations(query.data ?? []).slice(0, limit);
   if (items.length === 0) {
     return (
       <div className="px-4 py-8 text-center">
-        <p className="text-sm text-text-muted">Пока ни одной песни. Первая начинается с идеи.</p>
+        <p className="text-sm text-text-muted">Пока нет песен.</p>
         {emptyAction ? (
           <Button href={createWorkspaceHref()} variant="outline" size="sm" className="mt-4">
             Создать песню

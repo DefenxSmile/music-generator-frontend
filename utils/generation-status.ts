@@ -1,3 +1,5 @@
+import { isApiError } from "@/requests/api-error";
+
 const ACTIVE_GENERATION_STATUSES = new Set([
   "PENDING",
   "WRITING",
@@ -15,7 +17,6 @@ const STATUS_LABELS: Record<string, string> = {
   READY: "Готово",
   REJECTED: "Отклонено",
   FAILED: "Не получилось",
-  EXPIRED: "Срок хранения истёк",
 };
 
 const ERROR_LABELS: Record<string, string> = {
@@ -26,6 +27,19 @@ const ERROR_LABELS: Record<string, string> = {
 
 export function isActiveGenerationStatus(status: string): boolean {
   return ACTIVE_GENERATION_STATUSES.has(status);
+}
+
+/** Retention is a backend concern. Expired songs are not a UI state. */
+export function isExpiredGenerationStatus(status: string): boolean {
+  return status === "EXPIRED";
+}
+
+export function visibleGenerations<T extends { status: string }>(items: T[]): T[] {
+  return items.filter((item) => !isExpiredGenerationStatus(item.status));
+}
+
+export function isExpiredGenerationError(error: unknown): boolean {
+  return isApiError(error) && (error.status === 410 || error.errorCode === "EXPIRED");
 }
 
 export function generationStatusLabel(status: string): string {

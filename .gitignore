@@ -29,3 +29,6 @@ yarn-error.log*
 
 # Testing
 coverage/
+
+# Impeccable review captures (local)
+.impeccable/

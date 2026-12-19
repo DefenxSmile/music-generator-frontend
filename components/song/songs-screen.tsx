@@ -1,6 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import { PageFrame } from "@/components/shell/page-frame";
 import { GenerationList } from "@/components/song/generation-list";
 import { EmptyState } from "@/components/ui/empty-state";
 import Button from "@/components/ui/Button";
@@ -8,6 +9,7 @@ import { useOpenAuth } from "@/hooks/use-open-auth";
 import { useSessionStatus } from "@/hooks/use-session-status";
 import { useSignedInHint } from "@/hooks/use-signed-in-hint";
 import { generationsQueryOptions } from "@/requests/generations-query";
+import { visibleGenerations } from "@/utils/generation-status";
 import { isAuthenticated, isLoggedOut, isSessionLoading } from "@/utils/session-status";
 
 export function SongsScreen() {
@@ -16,7 +18,10 @@ export function SongsScreen() {
   const signedIn = useSignedInHint();
   const query = useQuery(generationsQueryOptions(isAuthenticated(status)));
   const anonymous = isLoggedOut(status) || (isSessionLoading(status) && !signedIn);
-  const empty = isAuthenticated(status) && query.isSuccess && query.data.length === 0;
+  const empty =
+    isAuthenticated(status) &&
+    query.isSuccess &&
+    visibleGenerations(query.data).length === 0;
 
   if (anonymous) {
     return (
@@ -40,7 +45,7 @@ export function SongsScreen() {
       <main>
         <EmptyState
           title="Мои песни"
-          lead="Пока ни одной песни."
+          lead="Пока нет песен."
           mark="slot"
           action={
             <Button href="/create" variant="outline">
@@ -53,16 +58,16 @@ export function SongsScreen() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 pb-16 pt-10 sm:pt-14">
+    <PageFrame>
       <div className="flex items-end justify-between gap-4">
         <h1 className="lp-section-title">Мои песни</h1>
         <Button href="/create" variant="outline" size="sm">
-          Новая песня
+          Создать песню
         </Button>
       </div>
       <div className="mt-6">
         <GenerationList />
       </div>
-    </main>
+    </PageFrame>
   );
 }

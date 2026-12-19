@@ -61,7 +61,7 @@ export function SidebarPanel({
             {group.label ? (
               <p
                 className={cn(
-                  "px-3 pb-1 text-[11px] font-medium uppercase tracking-[0.14em] text-text-dim",
+                  "px-3 pb-1 text-xs font-medium text-text-dim",
                   collapsed && "sr-only",
                 )}
               >
@@ -94,7 +94,7 @@ export function SidebarPanel({
                   </span>
                   <span className="whitespace-nowrap">{item.label}</span>
                   {item.soon ? (
-                    <span className="ml-auto text-[10px] font-medium tracking-wide text-text-dim/70">
+                    <span className="ml-auto text-[10px] font-medium text-text-dim/70">
                       скоро
                     </span>
                   ) : null}

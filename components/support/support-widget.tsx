@@ -73,7 +73,7 @@ function SupportPanelBody({
     <>
       <div className="relative flex shrink-0 items-center gap-2.5 border-b border-overlay/8 bg-bg-elevated px-4 py-3 sm:gap-3 sm:px-5 sm:py-3.5">
         <div className="flex size-9 items-center justify-center rounded-full border border-overlay/10 sm:size-10">
-          <MessageCircle className="size-4 text-accent sm:size-5" strokeWidth={1.75} aria-hidden />
+          <MessageCircle className="size-4 text-text-dim sm:size-5" strokeWidth={1.75} aria-hidden />
         </div>
         <div className="min-w-0 flex-1">
           <div id={titleId} className="text-sm font-semibold text-text-primary">
@@ -96,18 +96,14 @@ function SupportPanelBody({
       <div className="lp-support-form relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-3 sm:px-5 sm:py-4">
         {sent ? (
           <div className="flex flex-col items-center py-5 text-center sm:py-6">
-            <div className="flex size-11 items-center justify-center rounded-full bg-accent/15">
-              <ArrowUpRight className="size-5 text-accent" strokeWidth={1.75} aria-hidden />
+            <div className="flex size-11 items-center justify-center rounded-full bg-bg-elevated">
+              <ArrowUpRight className="size-5 text-text-primary" strokeWidth={1.75} aria-hidden />
             </div>
             <p className="mt-2.5 text-sm font-medium text-text-primary">Запрос получен</p>
             <p className="mt-1 text-xs text-text-muted">Посмотрим и ответим на вашу почту.</p>
           </div>
         ) : (
           <>
-            <p className="mb-3 text-xs text-text-muted sm:mb-4 sm:text-sm">
-              Напишите — ответим на почту.
-            </p>
-
             <div className="mb-3 flex flex-wrap gap-1.5 sm:mb-4 sm:gap-2">
               {QUICK.map((topic) => (
                 <button
@@ -387,15 +383,15 @@ export function SupportWidget({
           aria-expanded={open}
           data-mounted={mounted ? "true" : "false"}
           className={cn(
-            "lp-support-fab pointer-events-auto relative flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-accent text-on-accent shadow-accent",
-            "hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:size-12",
+            "lp-support-fab pointer-events-auto relative flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-overlay/15 bg-bg-elevated text-text-primary",
+            "hover:border-overlay/25 hover:bg-bg-card-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:size-12",
             hideMobileLauncher && "hidden sm:flex",
             mounted && open && "max-sm:pointer-events-none max-sm:opacity-0",
           )}
         >
           <MessageCircle
             className={cn(
-              "lp-support-fab-icon absolute size-5 text-on-accent",
+              "lp-support-fab-icon absolute size-5",
               open ? "lp-support-fab-icon-out" : "lp-support-fab-icon-in",
             )}
             strokeWidth={1.75}
@@ -403,7 +399,7 @@ export function SupportWidget({
           />
           <X
             className={cn(
-              "lp-support-fab-icon absolute size-5 text-on-accent",
+              "lp-support-fab-icon absolute size-5",
               open ? "lp-support-fab-icon-in" : "lp-support-fab-icon-out-back",
             )}
             strokeWidth={1.75}

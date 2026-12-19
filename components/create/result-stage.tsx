@@ -19,9 +19,34 @@ import {
   generationsQueryOptions,
 } from "@/requests/generations-query";
 import { createWorkspaceHref } from "@/utils/generation-href";
+import {
+  isExpiredGenerationError,
+  isExpiredGenerationStatus,
+  visibleGenerations,
+} from "@/utils/generation-status";
 import { isAuthenticated, isLoggedOut, isSessionLoading } from "@/utils/session-status";
 
 const WORKSPACE_LIMIT = 12;
+
+function EmptyResult() {
+  return (
+    <EmptyState
+      layout="panel"
+      mark="slot"
+      lead="Пока нет песен"
+      action={
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={() => document.getElementById("song-idea")?.focus()}
+        >
+          К идее
+        </Button>
+      }
+    />
+  );
+}
 
 /** Create right pane: empty kit, recent rows, or the focused generation + player. */
 export function ResultStage({ id = "" }: { id?: string }) {
@@ -32,23 +57,7 @@ export function ResultStage({ id = "" }: { id?: string }) {
   const focused = useQuery(generationQueryOptions(id, account));
 
   if (!id && (isLoggedOut(status) || (isSessionLoading(status) && !signedIn))) {
-    return (
-      <EmptyState
-        layout="panel"
-        mark="slot"
-        lead="Пока нет созданных песен"
-        action={
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={() => document.getElementById("song-idea")?.focus()}
-          >
-            К идее
-          </Button>
-        }
-      />
-    );
+    return <EmptyResult />;
   }
 
   if (id && (isLoggedOut(status) || (isSessionLoading(status) && !signedIn))) {
@@ -68,6 +77,12 @@ export function ResultStage({ id = "" }: { id?: string }) {
           <GenerationResultSkeleton />
         </div>
       );
+    }
+    if (
+      isExpiredGenerationError(focused.error) ||
+      (focused.data && isExpiredGenerationStatus(focused.data.status))
+    ) {
+      return <EmptyResult />;
     }
     if (focused.isError) {
       return (
@@ -99,25 +114,9 @@ export function ResultStage({ id = "" }: { id?: string }) {
     );
   }
 
-  const items = (list.data ?? []).slice(0, WORKSPACE_LIMIT);
+  const items = visibleGenerations(list.data ?? []).slice(0, WORKSPACE_LIMIT);
   if (items.length === 0) {
-    return (
-      <EmptyState
-        layout="panel"
-        mark="slot"
-        lead="Пока нет созданных песен"
-        action={
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={() => document.getElementById("song-idea")?.focus()}
-          >
-            К идее
-          </Button>
-        }
-      />
-    );
+    return <EmptyResult />;
   }
 
   return (

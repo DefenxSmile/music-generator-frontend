@@ -3,9 +3,10 @@ import Link from "next/link";
 import { MediaFrame } from "@/components/ui/media-frame";
 import type { Generation } from "@/types/generation";
 import { cn } from "@/utils/cn";
-import { formatWhen } from "@/utils/format";
 import { generationStatusLabel, isActiveGenerationStatus } from "@/utils/generation-status";
+import { songLine, songTitle } from "@/utils/song-label";
 import { styleCoverId } from "@/utils/song-styles";
+import { formatClock } from "@/utils/song-visual";
 
 export function GenerationRow({
   generation,
@@ -16,12 +17,17 @@ export function GenerationRow({
   href: string;
   selected?: boolean;
 }) {
-  const title = generation.caption?.trim() || generation.prompt;
+  const title = songTitle(generation);
+  const line = songLine(generation);
   const active = isActiveGenerationStatus(generation.status);
   const ready = generation.status === "READY";
   const failed = !active && !ready;
-  const created = formatWhen(generation.createdAt);
   const coverId = styleCoverId(generation.caption ?? generation.prompt, generation.id);
+  const duration =
+    typeof generation.durationSeconds === "number" && generation.durationSeconds > 0
+      ? formatClock(generation.durationSeconds)
+      : null;
+  const status = generationStatusLabel(generation.status);
 
   return (
     <li>
@@ -43,15 +49,16 @@ export function GenerationRow({
           <span className="block truncate text-[0.9375rem] font-medium text-text-primary">
             {title}
           </span>
-          <span className="mt-0.5 flex items-center gap-1.5 text-xs text-text-dim">
+          <span className="mt-0.5 flex min-w-0 items-center gap-2 text-xs text-text-dim">
             {active ? (
-              <span aria-hidden className="size-1.5 animate-pulse rounded-full bg-accent" />
+              <span aria-hidden className="size-1.5 shrink-0 animate-pulse rounded-full bg-accent" />
             ) : null}
-            <span className={cn(active && "text-text-muted")}>
-              {generationStatusLabel(generation.status)}
-            </span>
-            {created ? <span aria-hidden>·</span> : null}
-            {created ? <span className="truncate">{created}</span> : null}
+            {active || failed ? (
+              <span className={cn("shrink-0", active && "text-text-muted")}>{status}</span>
+            ) : line ? (
+              <span className="min-w-0 truncate">{line}</span>
+            ) : null}
+            <span className="ml-auto shrink-0 tabular-nums">{duration ?? "—:—"}</span>
           </span>
         </span>
         <ChevronRight

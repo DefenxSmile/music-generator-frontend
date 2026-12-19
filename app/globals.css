@@ -79,36 +79,36 @@
 }
 
 .lp-hero-prompt {
-  border: 1px solid color-mix(in srgb, var(--color-accent) 50%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 62%, transparent);
   background-color: var(--color-bg-elevated);
   background-image:
     linear-gradient(
       180deg,
-      color-mix(in srgb, var(--color-overlay) 7%, transparent) 0%,
-      transparent 40%
+      color-mix(in srgb, var(--color-overlay) 8%, transparent) 0%,
+      transparent 42%
     ),
     radial-gradient(
-      115% 90% at 50% 0%,
-      color-mix(in srgb, var(--color-accent) 12%, transparent) 0%,
-      transparent 58%
+      120% 95% at 50% 0%,
+      color-mix(in srgb, var(--color-accent) 18%, transparent) 0%,
+      transparent 62%
     );
   box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--color-accent) 10%, transparent),
-    0 18px 40px -10px rgb(0 0 0 / 0.72),
-    0 18px 48px -22px color-mix(in srgb, var(--color-accent-warm) 42%, transparent),
-    inset 0 1px 0 color-mix(in srgb, var(--color-overlay) 8%, transparent);
+    0 0 0 1px color-mix(in srgb, var(--color-accent) 14%, transparent),
+    0 22px 48px -12px rgb(0 0 0 / 0.74),
+    0 22px 56px -20px color-mix(in srgb, var(--color-accent-warm) 48%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--color-overlay) 10%, transparent);
   transition:
     border-color 200ms ease,
     box-shadow 200ms ease;
 }
 
 .lp-hero-prompt:focus-within {
-  border-color: color-mix(in srgb, var(--color-accent) 78%, transparent);
+  border-color: color-mix(in srgb, var(--color-accent) 86%, transparent);
   box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--color-accent) 18%, transparent),
-    0 18px 40px -10px rgb(0 0 0 / 0.72),
-    0 18px 52px -18px color-mix(in srgb, var(--color-accent-warm) 52%, transparent),
-    inset 0 1px 0 color-mix(in srgb, var(--color-overlay) 10%, transparent);
+    0 0 0 1px color-mix(in srgb, var(--color-accent) 22%, transparent),
+    0 22px 48px -12px rgb(0 0 0 / 0.74),
+    0 22px 58px -16px color-mix(in srgb, var(--color-accent-warm) 56%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--color-overlay) 12%, transparent);
 }
 
 .lp-cta {
@@ -163,6 +163,29 @@ body * {
   font-weight: 600;
   letter-spacing: -0.018em;
   text-wrap: balance;
+}
+
+/* Home question: spoken, not a marketing banner. The gold field stays the memorable thing. */
+.lp-home-question {
+  font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+/* Idea text is the song starting to exist. Style lines stay a step quieter. */
+.lp-idea-type {
+  font-size: 1.125rem;
+  line-height: 1.55;
+  letter-spacing: -0.012em;
+}
+
+/* Home idea is the first line of the song. Larger than create, still Golos. */
+.lp-home-idea {
+  font-size: clamp(1.1875rem, 1.08rem + 0.45vw, 1.375rem);
+  line-height: 1.45;
+  letter-spacing: -0.018em;
 }
 
 .lp-body {
@@ -222,8 +245,7 @@ body * {
   color: var(--color-text-primary);
   font-size: 1.5rem;
   font-weight: 600;
-  letter-spacing: 0.22em;
-  text-indent: 0.22em;
+  letter-spacing: -0.02em;
 }
 
 @keyframes lp-boot-breathe {
@@ -331,14 +353,6 @@ html[data-qualify-hold] dialog * {
   pointer-events: auto;
 }
 
-.lp-dialog-wash {
-  background-image: radial-gradient(
-    ellipse at top,
-    color-mix(in srgb, var(--color-accent) 14%, transparent),
-    transparent 68%
-  );
-}
-
 .lp-plan-card {
   background-color: var(--color-bg-elevated);
   background-image: linear-gradient(
@@ -391,15 +405,6 @@ html[data-qualify-hold] dialog * {
   to {
     opacity: 1;
   }
-}
-
-.lp-eyebrow {
-  font-size: 0.75rem;
-  line-height: 1;
-  font-weight: 600;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--color-accent);
 }
 
 .lp-spin {
@@ -517,34 +522,32 @@ html[data-player] .lp-support-dock {
   overscroll-behavior: contain;
 }
 
-/* Quiet section / panel labels — weight + tracking, not size noise. */
+/* Section labels stay sentence case. Tracking and caps are not the hierarchy. */
 .lp-kicker {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.06em;
-  line-height: 1.2;
+  line-height: 1.3;
   color: var(--color-text-dim);
 }
 
-/* Simple-mode idea: inset element inside the section panel, kin to home without gold. */
-.lp-composer-idea {
-  margin: 0.5rem 0.625rem 0.375rem;
-  border-radius: calc(var(--radius-xl) - 2px);
-  background-color: color-mix(in srgb, var(--color-bg) 42%, var(--color-bg-elevated));
-  background-image: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--color-overlay) 7%, transparent) 0%,
-    transparent 52%
-  );
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--color-overlay) 9%, transparent),
-    inset 0 -1px 0 color-mix(in srgb, var(--color-overlay) 4%, transparent);
+/* One label for every create-panel section, simple and advanced. */
+.lp-composer-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--color-text-muted);
 }
 
 .lp-composer-fields {
   flex: 0 1 auto;
   min-height: 0;
   scrollbar-width: none;
+}
+
+/* Leftover panel color sits under the action, and collapses first when fields grow. */
+.lp-composer-fill {
+  flex: 1 999 0%;
+  min-height: 0;
 }
 
 .lp-composer-fields::-webkit-scrollbar {
@@ -561,6 +564,7 @@ html[data-player] .lp-support-dock {
 }
 
 .lp-segment-option {
+  min-height: 2.75rem;
   border-radius: calc(var(--radius-lg) - 1px);
   outline: none;
   transition:
@@ -625,11 +629,7 @@ html[data-player] .lp-support-dock {
   color: var(--color-text-primary);
 }
 
-/* Result row enter + generating rail + ready actions. */
-.lp-result-enter {
-  animation: lp-result-in var(--duration-move) var(--ease-move);
-}
-
+/* Generating status: one quiet rail. Result rows do not fade in. */
 .lp-status-rail {
   position: relative;
   height: 1px;
@@ -650,30 +650,6 @@ html[data-player] .lp-support-dock {
     var(--color-accent-warm) 100%
   );
   animation: lp-status-sweep 1.6s var(--ease-move) infinite;
-}
-
-.lp-actions-ready {
-  animation: lp-actions-in var(--duration-move) var(--ease-move);
-}
-
-/* Empty create result: quiet studio idle, still one empty kit. */
-.lp-studio-idle {
-  position: relative;
-  isolation: isolate;
-}
-
-.lp-studio-idle::before {
-  content: "";
-  pointer-events: none;
-  position: absolute;
-  inset: 12% 18% 18%;
-  z-index: -1;
-  border-radius: 50%;
-  background: radial-gradient(
-    closest-side,
-    color-mix(in srgb, var(--color-overlay) 7%, transparent) 0%,
-    transparent 100%
-  );
 }
 
 @media (min-width: 64rem) {
@@ -705,32 +681,17 @@ html[data-player] .lp-support-dock {
   gap: 0.375rem;
 }
 
+@media (max-width: 63.99rem) {
+  .lp-song-actions > a,
+  .lp-song-actions > button {
+    height: 2.75rem;
+  }
+}
+
 @keyframes lp-player-in {
   from {
     opacity: 0;
     transform: translateY(0.75rem);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes lp-result-in {
-  from {
-    opacity: 0;
-    transform: translateY(0.5rem);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes lp-actions-in {
-  from {
-    opacity: 0;
-    transform: translateY(0.25rem);
   }
   to {
     opacity: 1;
@@ -820,9 +781,7 @@ html[data-player] .lp-support-dock {
   .lp-lyrics-space {
     transition: none;
   }
-  .lp-player-bar,
-  .lp-result-enter,
-  .lp-actions-ready {
+  .lp-player-bar {
     animation: none;
     transition: none;
   }
@@ -838,5 +797,8 @@ html[data-player] .lp-support-dock {
   .lp-segment-option,
   .lp-style-chip {
     transition: none;
+  }
+  .animate-pulse {
+    animation: none !important;
   }
 }

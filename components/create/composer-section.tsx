@@ -34,14 +34,7 @@ export function ComposerSection({
         )}
       >
         <span className="min-w-0 flex-1">
-          <span
-            className={cn(
-              "block transition-colors duration-150",
-              open || hero
-                ? "text-sm font-medium text-text-primary"
-                : "lp-kicker",
-            )}
-          >
+          <span className="lp-composer-label block">
             {title}
           </span>
           {!open && summary ? (

@@ -18,6 +18,8 @@ export function ComposerField({
   action,
   footer,
   hideLabel = false,
+  idea = false,
+  flush = false,
 }: {
   id: string;
   label: string;
@@ -32,6 +34,10 @@ export function ComposerField({
   footer?: ReactNode;
   /** When nested under ComposerSection, the section title is enough. */
   hideLabel?: boolean;
+  /** Idea is the song starting to exist; lyrics and style stay a step quieter. */
+  idea?: boolean;
+  /** Parent already pads the block, so the textarea should not indent again. */
+  flush?: boolean;
 }) {
   const ref = useAutosizeTextarea(value);
 
@@ -47,7 +53,7 @@ export function ComposerField({
           {hideLabel ? (
             <span className="min-w-0" />
           ) : (
-            <label htmlFor={id} className="lp-kicker min-w-0 truncate">
+            <label htmlFor={id} className="lp-composer-label min-w-0 truncate">
               {label}
             </label>
           )}
@@ -65,7 +71,8 @@ export function ComposerField({
         autoComplete="off"
         aria-label={hideLabel ? label : undefined}
         className={cn(
-          "px-3.5 text-[0.9375rem] leading-relaxed",
+          flush ? "px-0" : "px-3.5",
+          idea ? "lp-idea-type" : "text-[0.9375rem] leading-relaxed",
           hideLabel ? "py-2" : "py-3",
           maxHeightClass ? "overscroll-contain" : "overflow-hidden",
           minHeightClass,

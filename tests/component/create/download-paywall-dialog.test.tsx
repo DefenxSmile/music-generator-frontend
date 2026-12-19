@@ -39,7 +39,7 @@ describe("DownloadPaywallDialog", () => {
     await user.click(screen.getByRole("button", { name: "Закрыть" }));
 
     expect(onClose).not.toHaveBeenCalled();
-    expect(screen.getByRole("heading", { name: "Скачайте песню со скидкой" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Скачайте эту песню" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Забрать со скидкой" })).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Нет, спасибо" }));
@@ -53,6 +53,6 @@ describe("DownloadPaywallDialog", () => {
 
     await user.click(screen.getByRole("button", { name: "Закрыть" }));
     expect(onClose).toHaveBeenCalledOnce();
-    expect(screen.queryByRole("heading", { name: "Скачайте песню со скидкой" })).toBeNull();
+    expect(screen.queryByRole("heading", { name: "Скачайте эту песню" })).toBeNull();
   });
 });

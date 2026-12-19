@@ -32,7 +32,7 @@ export function ChoiceRow<T extends string>({
               className={cn(
                 "min-h-11 w-full rounded-lg border px-3 text-center text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                 selected
-                  ? "border-accent bg-bg-elevated text-text-primary"
+                  ? "border-overlay/35 bg-bg-elevated text-text-primary"
                   : "border-border text-text-muted hover:border-border-hover hover:text-text-primary",
               )}
             >

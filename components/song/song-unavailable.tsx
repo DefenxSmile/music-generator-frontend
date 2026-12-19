@@ -7,10 +7,7 @@ import { generationErrorLabel } from "@/utils/generation-status";
 import { styleCoverId } from "@/utils/song-styles";
 
 export function SongUnavailable({ generation }: { generation: Generation }) {
-  const reason =
-    generation.status === "EXPIRED"
-      ? "Срок хранения песни истёк."
-      : (generationErrorLabel(generation.errorCode) ?? "Песня не получилась.");
+  const reason = generationErrorLabel(generation.errorCode) ?? "Песня не получилась.";
   const title = generation.caption?.trim() || generation.prompt || "Песня";
   const coverId = styleCoverId(generation.caption ?? generation.prompt, generation.id);
 

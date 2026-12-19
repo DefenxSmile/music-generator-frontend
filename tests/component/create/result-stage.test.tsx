@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ResultStage } from "@/components/create/result-stage";
 import { useSessionStatus } from "@/hooks/use-session-status";
 import { useSignedInHint } from "@/hooks/use-signed-in-hint";
+import { ApiError } from "@/requests/api-error";
 import * as generations from "@/requests/generations";
 import type { Generation } from "@/types/generation";
 
@@ -66,7 +67,7 @@ describe("ResultStage", () => {
 
   it("uses the shared empty kit with a step back to the idea", () => {
     renderStage();
-    expect(screen.getByText("Пока нет созданных песен")).toBeInTheDocument();
+    expect(screen.getByText("Пока нет песен")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "К идее" })).toBeVisible();
   });
 
@@ -99,5 +100,34 @@ describe("ResultStage", () => {
 
     expect(await screen.findByText("В работе")).toBeInTheDocument();
     expect(screen.getAllByText("Собираем трек").length).toBeGreaterThan(0);
+  });
+
+  it("hides expired rows", async () => {
+    vi.mocked(useSessionStatus).mockReturnValue("authenticated");
+    vi.mocked(useSignedInHint).mockReturnValue(true);
+    vi.mocked(generations.listGenerations).mockResolvedValue([
+      generation({ id: "a", caption: "Живая" }),
+      generation({ id: "b", caption: "Старая", status: "EXPIRED", audioUrl: null }),
+    ]);
+
+    renderStage();
+
+    expect(await screen.findByRole("link", { name: /Живая/ })).toBeInTheDocument();
+    expect(screen.queryByText("Старая")).not.toBeInTheDocument();
+    expect(screen.queryByText(/истёк/i)).not.toBeInTheDocument();
+  });
+
+  it("treats a 410 song as empty, not a storage notice", async () => {
+    vi.mocked(useSessionStatus).mockReturnValue("authenticated");
+    vi.mocked(useSignedInHint).mockReturnValue(true);
+    vi.mocked(generations.fetchGeneration).mockRejectedValue(
+      new ApiError("Срок хранения трека истёк", 410, "EXPIRED"),
+    );
+
+    renderStage("gen-1");
+
+    expect(await screen.findByText("Пока нет песен")).toBeInTheDocument();
+    expect(screen.queryByText(/истёк/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/хранения/i)).not.toBeInTheDocument();
   });
 });

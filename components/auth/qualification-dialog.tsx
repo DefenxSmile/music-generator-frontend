@@ -101,10 +101,6 @@ export function QualificationDialog() {
       labelledBy="qualify-dialog-title"
       className="max-h-[min(40rem,calc(100dvh-2rem))] overflow-y-auto"
     >
-      <div
-        aria-hidden
-        className="lp-dialog-wash pointer-events-none absolute inset-x-0 top-0 h-36"
-      />
       {step === "detail" ? (
         <button
           type="button"

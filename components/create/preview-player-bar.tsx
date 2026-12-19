@@ -24,8 +24,8 @@ export function PreviewPlayerBar({
   playing: boolean;
   onToggle: () => void;
   onSeek: (seconds: number) => void;
-  onPrevious: () => void;
-  onNext: () => void;
+  onPrevious?: () => void;
+  onNext?: () => void;
 }) {
   const progress = duration > 0 ? Math.min(1, current / duration) : 0;
 
@@ -38,9 +38,11 @@ export function PreviewPlayerBar({
         </div>
         <div className="flex min-w-0 flex-col items-center gap-1">
           <div className="flex items-center">
-            <IconButton label="Предыдущая" onClick={onPrevious}>
-              <SkipBack aria-hidden className="size-4" strokeWidth={1.75} />
-            </IconButton>
+            {onPrevious ? (
+              <IconButton label="Предыдущая" onClick={onPrevious}>
+                <SkipBack aria-hidden className="size-4" strokeWidth={1.75} />
+              </IconButton>
+            ) : null}
             <button
               type="button"
               onClick={onToggle}
@@ -54,9 +56,11 @@ export function PreviewPlayerBar({
                 <Play aria-hidden className="ml-0.5 size-4 fill-current" />
               )}
             </button>
-            <IconButton label="Следующая" onClick={onNext}>
-              <SkipForward aria-hidden className="size-4" strokeWidth={1.75} />
-            </IconButton>
+            {onNext ? (
+              <IconButton label="Следующая" onClick={onNext}>
+                <SkipForward aria-hidden className="size-4" strokeWidth={1.75} />
+              </IconButton>
+            ) : null}
           </div>
           <div className="flex w-full items-center gap-2">
             <span className="w-9 shrink-0 text-right text-xs tabular-nums text-text-muted">

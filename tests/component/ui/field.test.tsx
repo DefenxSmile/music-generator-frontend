@@ -9,4 +9,9 @@ describe("FormMessage", () => {
       "Стиль и текст вместе длиннее 2000 символов.",
     );
   });
+
+  it("exposes an id for aria-describedby", () => {
+    render(<FormMessage id="composer-error">Сократите текст.</FormMessage>);
+    expect(screen.getByRole("alert")).toHaveAttribute("id", "composer-error");
+  });
 });

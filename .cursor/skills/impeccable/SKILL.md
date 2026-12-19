@@ -9,7 +9,7 @@ metadata:
 <!-- AI-MUSIC-OVERLAY-START -->
 ## AI Music design authority
 
-Follow `AGENTS.md`, `.cursor/rules/project-memory.mdc`, `.cursor/rules/ui-quality.mdc`, and `.cursor/skills/ui-quality/SKILL.md`. Keep the three surface steps (canvas / section / element), landing token names, Golos, and gold only on primary CTA / playing / hero field. Do not invent a fourth gray, new accent family, or card stacks for one task. Prefer browser verification over screenshots-only. The bundled `scripts/impeccable` launcher is not shipped here — skip setup step 1 and read `docs/intent/product.md` + existing tokens instead.
+Follow `AGENTS.md`, `.cursor/rules/project-memory.mdc`, `.cursor/rules/ui-quality.mdc`, and `.cursor/skills/ui-quality/SKILL.md`. Keep the three surface steps (canvas / section / element), landing token names, Golos, and gold only on primary CTA / playing / hero field. Do not invent a fourth gray, new accent family, or card stacks for one task. Prefer browser verification over screenshots-only. The bundled `scripts/impeccable` launcher is not shipped here — skip setup step 1 and read `docs/intent/product.md` + existing tokens instead. After a whole-app craft pass, spawn `.cursor/agents/impeccable-finish-reviewer.md`. Skip asset-producer, motion-reviewer, and live manual-edit-applier until those pipelines exist. Load `reference/craft-floor.md` before UI edits. Audit, adapt, onboard, and harden references are local; do not call `impeccable detect`.
 <!-- AI-MUSIC-OVERLAY-END -->
 
 This skill gives you the tools and permission to make design that earns the name out-of-distribution craft. Work as an award-winning design director would: production-grade code, a clear POV, a deep grasp of what the client and its users need, and exceptional craft.

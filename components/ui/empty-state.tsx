@@ -22,7 +22,7 @@ export function EmptyState({
     <div
       className={cn(
         "flex flex-col items-center justify-center px-6",
-        layout === "page" ? "min-h-[100dvh]" : "lp-studio-idle flex-1 py-12",
+        layout === "page" ? "min-h-[100dvh]" : "flex-1 py-12",
       )}
     >
       {mark === "slot" ? (

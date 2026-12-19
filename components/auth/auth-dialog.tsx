@@ -52,10 +52,6 @@ export function AuthDialogProvider({ children }: { children: ReactNode }) {
         <AuthQueryOpener />
       </Suspense>
       <Modal open={open} onClose={close} labelledBy="auth-dialog-title">
-        <div
-          aria-hidden
-          className="lp-dialog-wash pointer-events-none absolute inset-x-0 top-0 h-36"
-        />
         <IconButton label="Закрыть" onClick={close} className="absolute right-3.5 top-3.5">
           <X aria-hidden className="size-4" strokeWidth={1.75} />
         </IconButton>
@@ -83,7 +79,7 @@ export function AuthDialogProvider({ children }: { children: ReactNode }) {
               <YandexIdButton onClick={startYandex} />
               <div className="flex items-center gap-4" aria-hidden>
                 <span className="h-px flex-1 bg-gradient-to-r from-transparent to-overlay/20" />
-                <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-text-dim">
+                <span className="text-xs font-medium text-text-dim">
                   или
                 </span>
                 <span className="h-px flex-1 bg-gradient-to-l from-transparent to-overlay/20" />

@@ -58,7 +58,7 @@ export function CreditSlot({
         ) : loading ? (
           <>
             <span className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-text-dim">
+              <span className="text-xs font-medium text-text-dim">
                 Баланс
               </span>
               <ChevronRight aria-hidden className="size-3.5 text-text-dim" strokeWidth={1.75} />
@@ -72,7 +72,7 @@ export function CreditSlot({
         ) : (
           <>
             <span className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-text-dim">
+              <span className="text-xs font-medium text-text-dim">
                 Баланс
               </span>
               <ChevronRight

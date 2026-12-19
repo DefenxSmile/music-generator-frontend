@@ -23,7 +23,7 @@ export function StyleField({
 
   return (
     <div className={cn("px-3.5", hideLabel ? "pb-2.5 pt-0" : "pb-3 pt-3")}>
-      {hideLabel ? null : <p className="lp-kicker">Стили</p>}
+      {hideLabel ? null : <p className="lp-composer-label">Стили</p>}
       <Textarea
         ref={ref}
         id="song-style"

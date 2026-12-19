@@ -43,10 +43,9 @@ export function SongStart() {
         className="lp-stage-wash pointer-events-none absolute inset-x-0 top-0 h-[min(100dvh,52rem)]"
       />
       <div className="relative mx-auto w-full max-w-2xl text-center">
-        <h1 className="lp-section-title text-text-primary">О чём будет песня?</h1>
-        <p className="lp-body mx-auto mt-3 max-w-md">Опишите песню, которую хотите создать.</p>
+        <h1 className="lp-home-question text-text-primary">О чём будет песня?</h1>
         <form onSubmit={onSubmit} className="mt-8 text-left">
-          <div className="lp-hero-prompt rounded-xl p-3 sm:p-4">
+          <div className="lp-hero-prompt rounded-xl p-5 sm:p-6">
             <label htmlFor="song-idea" className="sr-only">
               Описание песни
             </label>
@@ -70,7 +69,7 @@ export function SongStart() {
               }}
               placeholder={placeholder}
               autoComplete="off"
-              className="min-h-16 overflow-hidden px-2 py-1.5 text-base leading-relaxed"
+              className="lp-home-idea min-h-32 overflow-hidden px-1 py-1"
             />
             <div className="mt-2 flex justify-end">
               <Button type="submit" variant="primary" size="md" disabled={!canSubmit}>

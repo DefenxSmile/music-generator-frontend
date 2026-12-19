@@ -163,7 +163,7 @@ export function SongComposer({
         <ComposerModeToggle value={mode} onChange={onModeChange} />
 
         <Section className="flex min-h-0 flex-1 flex-col border-overlay/8">
-          <div className="lp-composer-fields flex min-h-0 max-h-full flex-col divide-y divide-overlay/6 overflow-y-auto">
+          <div className="lp-composer-fields flex min-h-0 flex-col divide-y divide-overlay/6 overflow-y-auto">
             {advanced ? (
               <ComposerSection
                 title="О чём песня"
@@ -181,11 +181,12 @@ export function SongComposer({
                   placeholder={placeholder}
                   minHeightClass="min-h-28"
                   hideLabel
+                  idea
                 />
               </ComposerSection>
             ) : (
-              <div className="lp-composer-idea px-3.5 py-3">
-                <p className="lp-kicker">О чём песня</p>
+              <div className="px-3.5 py-3.5">
+                <p className="lp-composer-label">О чём песня</p>
                 <ComposerField
                   id="song-idea"
                   label="О чём песня"
@@ -193,8 +194,10 @@ export function SongComposer({
                   onChange={(idea) => onDraft({ ...draft, idea })}
                   onKeyDown={onKeyDown}
                   placeholder={placeholder}
-                  minHeightClass="min-h-32"
+                  minHeightClass="min-h-36"
                   hideLabel
+                  idea
+                  flush
                 />
               </div>
             )}
@@ -273,21 +276,21 @@ export function SongComposer({
             ) : null}
           </div>
 
-          <div aria-hidden className="min-h-0 flex-1" />
-
           <div
             className={cn(
               "lp-composer-actions flex shrink-0 flex-col gap-3 border-t border-overlay/8 px-3.5 py-3",
             )}
           >
             {tooLong ? (
-              <FormMessage>
+              <FormMessage id="composer-error">
                 Стиль, идея и текст вместе длиннее 2000 символов. Сократите один из них.
               </FormMessage>
             ) : null}
-            {quote.isError ? <FormMessage>{apiErrorMessage(quote.error)}</FormMessage> : null}
+            {quote.isError ? (
+              <FormMessage id="composer-error">{apiErrorMessage(quote.error)}</FormMessage>
+            ) : null}
             {create.isError ? (
-              <FormMessage>
+              <FormMessage id="composer-error">
                 {apiErrorMessage(create.error)}
                 {inProgressId ? (
                   <>
@@ -305,16 +308,21 @@ export function SongComposer({
                 variant="primary"
                 size="lg"
                 disabled={!canSubmit}
+                aria-describedby={
+                  tooLong || quote.isError || create.isError ? "composer-error" : undefined
+                }
                 className="min-h-12 shrink-0"
               >
                 {create.isPending
-                  ? "Отправляем…"
+                  ? "Создаём песню…"
                   : generationBusy
                     ? "Песня в работе…"
                     : "Создать песню"}
               </Button>
             </div>
           </div>
+
+          <div aria-hidden data-composer-fill="" className="lp-composer-fill" />
         </Section>
       </form>
       <CreatePaywallDialog open={paywallOpen} onClose={() => setPaywallOpen(false)} />

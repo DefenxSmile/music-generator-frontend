@@ -21,10 +21,11 @@ export function AdvancedOptions({
       <button
         type="button"
         aria-expanded={open}
+        aria-controls="advanced-options-panel"
         onClick={() => setOpen((current) => !current)}
         className="flex w-full items-center justify-between gap-3 px-3.5 py-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
-        <span className="text-xs font-medium text-text-dim">Расширенные настройки</span>
+        <span className="lp-composer-label">Расширенные настройки</span>
         <ChevronDown
           aria-hidden
           className={cn(
@@ -34,7 +35,11 @@ export function AdvancedOptions({
           strokeWidth={1.75}
         />
       </button>
-      {open ? <VocalGenderPicker value={vocalGender} onChange={onVocalGender} /> : null}
+      {open ? (
+        <div id="advanced-options-panel">
+          <VocalGenderPicker value={vocalGender} onChange={onVocalGender} />
+        </div>
+      ) : null}
     </div>
   );
 }

@@ -94,9 +94,7 @@ export function CreateWorkspace() {
       >
         <div className="flex min-h-0 flex-1 flex-col p-3 sm:p-4 lg:p-5">
           <Section className="flex min-h-0 flex-1 flex-col overflow-hidden border-overlay/8">
-            <div className="flex shrink-0 items-center px-4 py-3">
-              <h2 className="lp-kicker">Результат</h2>
-            </div>
+            <h2 className="sr-only">Результат</h2>
             <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain">
               <ResultStage id={id} />
             </div>

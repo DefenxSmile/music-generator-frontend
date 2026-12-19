@@ -8,11 +8,16 @@ import {
 } from "@/components/create/generation-result";
 import { DetailMessage } from "@/components/song/detail-message";
 import { OpenSongButton } from "@/components/song/open-song-button";
+import Button from "@/components/ui/Button";
 import { useSessionStatus } from "@/hooks/use-session-status";
 import { useSignedInHint } from "@/hooks/use-signed-in-hint";
 import { apiErrorMessage } from "@/requests/api-error";
 import { generationQueryOptions } from "@/requests/generations-query";
 import { generationHref } from "@/utils/generation-href";
+import {
+  isExpiredGenerationError,
+  isExpiredGenerationStatus,
+} from "@/utils/generation-status";
 import { isAuthenticated, isLoggedOut, isSessionLoading } from "@/utils/session-status";
 
 export function GenerationDetail() {
@@ -35,6 +40,19 @@ export function GenerationDetail() {
 
   if (isSessionLoading(status) || query.isPending) {
     return <GenerationResultSkeleton />;
+  }
+
+  if (
+    isExpiredGenerationError(query.error) ||
+    (query.data && isExpiredGenerationStatus(query.data.status))
+  ) {
+    return (
+      <DetailMessage text="Песни нет.">
+        <Button href="/generations" variant="outline" size="sm">
+          К списку
+        </Button>
+      </DetailMessage>
+    );
   }
 
   if (query.isError) {

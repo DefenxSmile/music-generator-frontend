@@ -12,8 +12,10 @@ import { cn } from "@/utils/cn";
 import {
   generationStatusLabel,
   isActiveGenerationStatus,
+  isExpiredGenerationStatus,
 } from "@/utils/generation-status";
 import { styleCoverId } from "@/utils/song-styles";
+import { songLine, songTitle } from "@/utils/song-label";
 import { formatClock } from "@/utils/song-visual";
 
 function pauseAudio(audio: HTMLAudioElement | null) {
@@ -25,32 +27,13 @@ function pauseAudio(audio: HTMLAudioElement | null) {
   }
 }
 
-function songTitle(generation: Generation): string {
-  const caption = generation.caption?.trim();
-  if (caption) return caption.length > 72 ? `${caption.slice(0, 72).trimEnd()}…` : caption;
-  const line = generation.prompt.split("\n").find((part) => part.trim())?.trim() ?? "";
-  if (!line) return "Новая песня";
-  return line.length > 72 ? `${line.slice(0, 72).trimEnd()}…` : line;
-}
-
-function styleCaption(generation: Generation): string {
-  const lyricLine =
-    generation.lyrics
-      ?.split("\n")
-      .map((part) => part.trim())
-      .find((part) => part && !part.startsWith("[")) ?? "";
-  const promptLine = generation.prompt.split("\n").find((part) => part.trim())?.trim() ?? "";
-  const caption = lyricLine && lyricLine !== promptLine ? lyricLine : "";
-  if (!caption) return "";
-  return caption.length > 96 ? `${caption.slice(0, 96).trimEnd()}…` : caption;
-}
-
 export function GenerationResult({ generation }: { generation: Generation }) {
   const title = songTitle(generation);
-  const style = styleCaption(generation);
+  const style = songLine(generation);
   const active = isActiveGenerationStatus(generation.status);
   const ready = generation.status === "READY" && Boolean(generation.audioUrl);
-  const failed = !active && !ready;
+  const expired = isExpiredGenerationStatus(generation.status);
+  const failed = !active && !ready && !expired;
   const durationHint = generation.durationSeconds ?? 0;
   const coverId = styleCoverId(generation.caption ?? generation.prompt, generation.id);
 
@@ -114,15 +97,6 @@ export function GenerationResult({ generation }: { generation: Generation }) {
     playFromGesture(audio);
   }
 
-  function restart() {
-    if (!ready || failedAudio) return;
-    const audio = audioRef.current;
-    setSelected(true);
-    setCurrent(0);
-    if (audio) audio.currentTime = 0;
-    playFromGesture(audio);
-  }
-
   function seek(seconds: number) {
     const audio = audioRef.current;
     if (!audio || !duration) return;
@@ -130,9 +104,11 @@ export function GenerationResult({ generation }: { generation: Generation }) {
     setCurrent(seconds);
   }
 
+  if (expired) return null;
+
   if (failed) {
     return (
-      <ul className="lp-result-enter flex flex-col">
+      <ul className="flex flex-col">
         <li className="border-b border-overlay/8 py-4">
           <SongUnavailable generation={generation} />
         </li>
@@ -145,7 +121,7 @@ export function GenerationResult({ generation }: { generation: Generation }) {
 
   return (
     <div className={selected ? "pb-28" : undefined}>
-      <ul aria-busy={active} className="lp-result-enter flex flex-col">
+      <ul aria-busy={active} className="flex flex-col">
         <li className="border-b border-overlay/8 py-4">
           <div className="flex items-start gap-4">
             <MediaFrame
@@ -172,21 +148,12 @@ export function GenerationResult({ generation }: { generation: Generation }) {
                 ) : (
                   <>
                     {style ? <span className="min-w-0 truncate">{style}</span> : null}
-                    {style ? (
-                      <span aria-hidden className="text-text-dim">
-                        ·
-                      </span>
-                    ) : null}
-                    <span className="shrink-0 tabular-nums text-text-dim">{clock}</span>
+                    <span className="ml-auto shrink-0 tabular-nums text-text-dim">{clock}</span>
                   </>
                 )}
               </p>
               <div
-                className={cn(
-                  "lp-song-actions",
-                  active && "invisible",
-                  ready && !active && "lp-actions-ready",
-                )}
+                className={cn("lp-song-actions", active && "invisible")}
                 aria-hidden={active || undefined}
               >
                 <Button href="/release" variant="quiet" size="sm" disabled={active}>
@@ -223,8 +190,6 @@ export function GenerationResult({ generation }: { generation: Generation }) {
           playing={playing}
           onToggle={togglePlayback}
           onSeek={seek}
-          onPrevious={restart}
-          onNext={restart}
         />
       ) : null}
       {ready && generation.audioUrl ? (

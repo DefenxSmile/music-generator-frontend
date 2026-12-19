@@ -31,4 +31,26 @@ describe("ComposerSection", () => {
     );
     expect(screen.getByText("поле стиля")).toBeInTheDocument();
   });
+
+  it("keeps the same label type open or collapsed", () => {
+    const { rerender } = render(
+      <ComposerSection title="О чём песня" open={false} onOpenChange={() => undefined} hero>
+        <p>поле</p>
+      </ComposerSection>,
+    );
+
+    expect(
+      screen.getByRole("button", { name: "О чём песня" }).querySelector(".lp-composer-label"),
+    ).not.toBeNull();
+
+    rerender(
+      <ComposerSection title="О чём песня" open onOpenChange={() => undefined} hero>
+        <p>поле</p>
+      </ComposerSection>,
+    );
+
+    expect(
+      screen.getByRole("button", { name: "О чём песня" }).querySelector(".lp-composer-label"),
+    ).not.toBeNull();
+  });
 });

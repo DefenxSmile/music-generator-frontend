@@ -91,9 +91,6 @@ function PlatformGroup({
         >
           Выбрать все
         </button>
-        <span aria-hidden className="text-xs text-text-dim">
-          ·
-        </span>
         <button
           type="button"
           onClick={() => setAll(false)}
@@ -127,14 +124,14 @@ export function PlatformPicker({
     <div className="flex flex-col gap-8">
       <PlatformGroup
         title="Стриминговые площадки"
-        note="Сначала площадки СНГ, дальше — мир. Полный каталог дистрибьютора обычно больше сотни; здесь основной пакет для черновика."
+        note="Сначала площадки СНГ, потом мир."
         platforms={STREAM_PLATFORMS}
         selectedIds={selectedIds}
         onChange={onChange}
       />
       <PlatformGroup
-        title="UGC и соцсети"
-        note="Часть площадок принимает только полностью авторский материал. Для ИИ-песни список может сузиться позже."
+        title="Соцсети"
+        note="Часть площадок позже может не принять ИИ-песню."
         platforms={UGC_PLATFORMS}
         selectedIds={selectedIds}
         onChange={onChange}

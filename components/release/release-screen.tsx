@@ -3,6 +3,7 @@
 import { ChevronLeft, Plus } from "lucide-react";
 import { useEffect, useState } from "react";
 import { PlatformPicker } from "@/components/release/platform-picker";
+import { PageFrame } from "@/components/shell/page-frame";
 import Button from "@/components/ui/Button";
 import { Input } from "@/components/ui/input";
 import { MediaFrame } from "@/components/ui/media-frame";
@@ -75,13 +76,12 @@ export function ReleaseScreen() {
   }
 
   return (
-    <main className="px-4 py-6 sm:px-6 sm:py-8">
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
+    <PageFrame>
+      <div className="flex flex-col gap-6">
         <header>
           <h1 className="text-2xl font-semibold tracking-tight text-text-primary">Релиз</h1>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-text-muted">
-            Готовую песню — на площадки. Обложка и видео появятся позже; сейчас можно собрать
-            черновик.
+            Готовую песню на площадки. Обложка и видео появятся позже.
           </p>
         </header>
 
@@ -108,7 +108,7 @@ export function ReleaseScreen() {
                 className="flex min-h-[13.5rem] flex-col rounded-xl border border-overlay/10 bg-bg-card p-4 text-left transition-colors duration-150 hover:border-overlay/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 <MediaFrame toneId={draft.id} className="aspect-square w-full" />
-                <span className="mt-4 text-[11px] font-medium uppercase tracking-[0.14em] text-text-dim">
+                <span className="mt-4 text-xs font-medium text-text-dim">
                   Черновик
                 </span>
                 <span className="mt-1 truncate text-base font-medium text-text-primary">
@@ -116,7 +116,7 @@ export function ReleaseScreen() {
                 </span>
                 <span className="mt-1 text-xs text-text-muted">
                   {count} площад{count === 1 ? "ка" : count >= 2 && count <= 4 ? "ки" : "ок"}
-                  {draft.updatedAt ? ` · ${formatUpdated(draft.updatedAt)}` : ""}
+                  {draft.updatedAt ? `, ${formatUpdated(draft.updatedAt)}` : ""}
                 </span>
               </button>
             );
@@ -125,18 +125,18 @@ export function ReleaseScreen() {
 
         {drafts.length === 0 ? (
           <p className="text-sm text-text-dim">
-            Пока пусто. Соберите черновик или сначала{" "}
+            Сначала{" "}
             <a
               href="/create"
               className="text-text-muted underline-offset-2 hover:text-text-primary hover:underline"
             >
               создайте песню
             </a>
-            .
+            , затем соберите черновик релиза.
           </p>
         ) : null}
       </div>
-    </main>
+    </PageFrame>
   );
 }
 
@@ -158,8 +158,8 @@ function ReleaseEditor({
   }
 
   return (
-    <main className="px-4 py-6 sm:px-6 sm:py-8">
-      <div className="mx-auto flex w-full max-w-3xl flex-col gap-5">
+    <PageFrame>
+      <div className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
@@ -181,8 +181,8 @@ function ReleaseEditor({
           <div className="flex gap-4">
             <MediaFrame toneId={draft.id} className="size-24 shrink-0 sm:size-28" />
             <div className="min-w-0 flex-1">
-              <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-text-dim">
-                Сингл · Черновик
+              <p className="text-xs font-medium text-text-dim">
+                Сингл, черновик
               </p>
               <p className="mt-2 truncate text-xl font-semibold tracking-tight text-text-primary">
                 {title}
@@ -191,7 +191,7 @@ function ReleaseEditor({
                 {draft.artist.trim() || "Исполнитель не указан"}
               </p>
               <p className="mt-3 text-xs text-text-dim">
-                Обложка появится в следующей итерации. Сейчас — цветной кадр песни.
+                Обложка появится позже. Сейчас цветной кадр песни.
               </p>
             </div>
           </div>
@@ -246,14 +246,13 @@ function ReleaseEditor({
 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs leading-relaxed text-text-dim">
-            Отправка на модерацию появится, когда дистрибуция подключится в Java. Черновик уже
-            сохраняется в этом браузере.
+            Черновик сохраняется в этом браузере. Отправка на площадки появится позже.
           </p>
-          <Button type="button" variant="primary" size="lg" disabled className="min-h-12 shrink-0">
-            Отправить
+          <Button type="button" variant="outline" size="lg" disabled className="min-h-12 shrink-0">
+            Отправить позже
           </Button>
         </div>
       </div>
-    </main>
+    </PageFrame>
   );
 }

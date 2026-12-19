@@ -21,4 +21,43 @@ describe("ComposerField", () => {
     expect(field.className).toContain("max-h-48");
     expect(field.className).toContain("overscroll-contain");
   });
+
+  it("sets idea type larger than a lyrics field", () => {
+    render(
+      <ComposerField
+        id="song-idea"
+        label="О чём песня"
+        value=""
+        placeholder=""
+        minHeightClass="min-h-28"
+        onChange={() => undefined}
+        onKeyDown={() => undefined}
+        idea
+      />,
+    );
+
+    expect(screen.getByRole("textbox", { name: "О чём песня" }).className).toContain("lp-idea-type");
+  });
+
+  it("keeps idea text flush when the writing sheet already pads the block", () => {
+    render(
+      <ComposerField
+        id="song-idea"
+        label="О чём песня"
+        value=""
+        placeholder=""
+        minHeightClass="min-h-28"
+        onChange={() => undefined}
+        onKeyDown={() => undefined}
+        hideLabel
+        idea
+        flush
+      />,
+    );
+
+    const field = screen.getByRole("textbox", { name: "О чём песня" });
+    expect(field.className).toContain("px-0");
+    expect(field.className).not.toContain("px-3.5");
+  });
 });
+

@@ -72,6 +72,12 @@ describe("GenerationResult", () => {
     expect(screen.getAllByRole("button", { name: /Слушать:/ })).toHaveLength(1);
   });
 
+  it("does not render expired songs", () => {
+    renderResult(generation({ status: "EXPIRED", audioUrl: null }));
+    expect(screen.queryByText(/истёк/i)).not.toBeInTheDocument();
+    expect(screen.queryByText("upbeat Russian pop-rock")).not.toBeInTheDocument();
+  });
+
   it("keeps a song-shaped failed row with a quiet retry", () => {
     renderResult(
       generation({

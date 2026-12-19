@@ -37,7 +37,8 @@ GitHub Actions (`.github/workflows/ci.yml`) на `main` и на pull request г�
 - `docs/decisions/` — принятые решения, в том числе регистрация без подтверждения почты
 - `.cursor/rules/project-memory.mdc` — уже принятые решения
 - `.cursor/rules/ui-quality.mdc` и `.cursor/skills/ui-quality/SKILL.md` — планка интерфейса на каждую правку вёрстки и новую фичу
-- `.cursor/skills/design-taste-frontend`, `frontend-design`, `impeccable`, `interface-design` — вкус, иерархия, critique/polish
+- `.cursor/skills/design-taste-frontend`, `frontend-design`, `distinctive-frontend-design`, `impeccable`, `interface-design` — вкус, иерархия, critique/polish. `distinctive-frontend-design` — адаптация Anthropic frontend-design: сначала план и сверка с брифом, палитра и Golos не пересматриваются
+- `.cursor/agents/impeccable-finish-reviewer.md` — финишный проход по экранам после craft. Asset-producer, motion-reviewer и live-applier из upstream Impeccable не подключены: нет моков, filmstrip и live-протокола
 - `.cursor/skills/mobbin-*` — поиск и редизайн по референсам Mobbin (нужен Mobbin MCP + Pro)
 - `.cursor/rules/test-pyramid.mdc` и `.cursor/skills/test-pyramid/SKILL.md` — где и как писать тесты
 - `.cursor/skills/`, `.cursor/agents/` — навыки и субагенты; субагенты читают project memory

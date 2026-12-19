@@ -11,10 +11,9 @@ describe("EmptyState", () => {
 
   it("can show a dashed slot mark for panel empties", () => {
     const { container } = render(
-      <EmptyState layout="panel" mark="slot" lead="Пока нет созданных песен" />,
+      <EmptyState layout="panel" mark="slot" lead="Пока нет песен" />,
     );
-    expect(screen.getByText("Пока нет созданных песен")).toBeInTheDocument();
-    expect(container.firstElementChild?.className).toContain("lp-studio-idle");
+    expect(screen.getByText("Пока нет песен")).toBeInTheDocument();
     expect(container.querySelector("[aria-hidden]")?.className).toContain("border-dashed");
   });
 });

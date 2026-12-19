@@ -9,6 +9,8 @@ describe("StyleField", () => {
     const onChange = vi.fn();
     render(<StyleField value="" onChange={onChange} onKeyDown={() => undefined} />);
 
+    expect(screen.getByText("Стили").className).toContain("lp-composer-label");
+
     await user.click(screen.getByRole("button", { name: "Поп" }));
     expect(onChange).toHaveBeenCalledWith("поп");
   });
