@@ -3,6 +3,7 @@ import { Golos_Text } from "next/font/google";
 import type { ReactNode } from "react";
 import { AppShell } from "@/components/shell/app-shell";
 import { Providers } from "@/components/shell/providers";
+import { PALETTE_BOOT_SCRIPT } from "@/utils/palette";
 import "./globals.css";
 
 const golos = Golos_Text({
@@ -14,7 +15,7 @@ const golos = Golos_Text({
 
 export const viewport: Viewport = {
   themeColor: "#111116", // same value as --color-bg; the browser chrome cannot read a CSS variable
-  colorScheme: "dark",
+  colorScheme: "dark light",
 };
 
 export const metadata: Metadata = {
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="ru" className={golos.variable}>
+    <html lang="ru" className={golos.variable} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               'try{if(localStorage.getItem("lp_sidebar_collapsed")==="1")document.documentElement.setAttribute("data-sidebar","collapsed")}catch(e){}',
           }}
         />
+        <script dangerouslySetInnerHTML={{ __html: PALETTE_BOOT_SCRIPT }} />
         <script
           dangerouslySetInnerHTML={{
             __html:

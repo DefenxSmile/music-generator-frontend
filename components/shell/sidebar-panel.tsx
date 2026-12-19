@@ -7,7 +7,7 @@ import { MessageCircle } from "lucide-react";
 import { useOptionalSupportLauncher } from "@/components/support/support-launcher-context";
 import { CreditSlot } from "@/components/shell/credit-slot";
 import { CollapseButton } from "@/components/shell/collapse-button";
-import { APP_NAV } from "@/components/shell/app-nav";
+import { visibleAppNav } from "@/components/shell/app-nav";
 import { ROW } from "@/components/shell/nav-row";
 import { SignInSlot } from "@/components/shell/sign-in-slot";
 import { Wordmark } from "@/components/shell/wordmark";
@@ -56,7 +56,7 @@ export function SidebarPanel({
         aria-label="Основная навигация"
         className="flex flex-1 flex-col gap-5 overflow-y-auto overflow-x-hidden"
       >
-        {APP_NAV.map((group) => (
+        {visibleAppNav().map((group) => (
           <div key={group.label ?? "main"} className="flex flex-col gap-0.5">
             {group.label ? (
               <p

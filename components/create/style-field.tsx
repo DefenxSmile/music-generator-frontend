@@ -22,7 +22,7 @@ export function StyleField({
   const ref = useAutosizeTextarea(value);
 
   return (
-    <div className={cn("px-3.5", hideLabel ? "pb-2.5 pt-0" : "pb-3 pt-3")}>
+    <div className={cn(hideLabel ? "px-0 pb-0 pt-0" : "px-3.5 pb-3 pt-3")}>
       {hideLabel ? null : <p className="lp-composer-label">Стили</p>}
       <Textarea
         ref={ref}
@@ -32,10 +32,7 @@ export function StyleField({
         onKeyDown={onKeyDown}
         placeholder="поп, гитара, тёплый вокал…"
         rows={2}
-        className={cn(
-          "min-h-11 px-0 py-1.5 text-[0.9375rem] leading-relaxed",
-          hideLabel ? "mt-0" : "mt-2",
-        )}
+        className="mt-2 min-h-11 px-0 py-1.5 text-[0.9375rem] leading-relaxed"
       />
       <div className="mt-2.5 flex flex-wrap gap-1.5">
         {SONG_STYLE_CHIPS.map((chip) => {

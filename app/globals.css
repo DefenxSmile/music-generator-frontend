@@ -52,6 +52,324 @@
   --sidebar-gap: 0.75rem;
 }
 
+/* Lookbook palettes. Names stay. Default (no attr) is «Сейчас».
+   Walls, hairlines and page light take the hue — not only the CTA. */
+html[data-palette] {
+  --scrim: color-mix(in srgb, var(--color-bg) 94%, #000);
+  --scrim-soft: color-mix(in srgb, var(--color-bg) 68%, #000);
+}
+
+html[data-palette] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(
+      90% 55% at 50% -8%,
+      color-mix(in srgb, var(--color-accent) 22%, transparent),
+      transparent 58%
+    ),
+    radial-gradient(
+      70% 45% at 100% 110%,
+      color-mix(in srgb, var(--color-accent-warm) 14%, transparent),
+      transparent 55%
+    );
+}
+
+html[data-palette="void"] body::before {
+  content: none;
+}
+
+html[data-palette="scene"] {
+  --color-bg: #12100c;
+  --color-bg-sidebar: #1c1912;
+  --color-bg-card: #1c1912;
+  --color-bg-sunken: #1c1912;
+  --color-bg-raised: #2a2418;
+  --color-bg-card-hover: #241e14;
+  --color-bg-elevated: #2a2418;
+  --color-bg-dialog: #1c1912;
+  --color-bg-footer: #0c0a08;
+  --color-accent: #ffc043;
+  --color-accent-hover: #ffcf6b;
+  --color-accent-mid: #ffb03a;
+  --color-accent-warm: #ff7a4d;
+  --color-on-accent: #1a1206;
+  --color-text-primary: #f6f0e4;
+  --color-text-muted: #c4b596;
+  --color-text-dim: #8a7e64;
+  --color-border: #3a3424;
+  --color-border-hover: #524832;
+  --color-overlay: #ffe7b8;
+}
+
+html[data-palette="void"] {
+  --color-bg: #000000;
+  --color-bg-sidebar: #0a0a0a;
+  --color-bg-card: #0a0a0a;
+  --color-bg-sunken: #0a0a0a;
+  --color-bg-raised: #1a1a1a;
+  --color-bg-card-hover: #121212;
+  --color-bg-elevated: #1a1a1a;
+  --color-bg-dialog: #0a0a0a;
+  --color-bg-footer: #000000;
+  --color-accent: #ffffff;
+  --color-accent-hover: #f2f2f2;
+  --color-accent-mid: #ffffff;
+  --color-accent-warm: #f4f4f4;
+  --color-on-accent: #000000;
+  --color-text-primary: #ffffff;
+  --color-text-muted: #9a9a9a;
+  --color-text-dim: #5c5c5c;
+  --color-border: #262626;
+  --color-border-hover: #3d3d3d;
+  --color-overlay: #ffffff;
+}
+
+html[data-palette="scarlet"] {
+  --color-bg: #14080a;
+  --color-bg-sidebar: #221014;
+  --color-bg-card: #221014;
+  --color-bg-sunken: #221014;
+  --color-bg-raised: #321820;
+  --color-bg-card-hover: #2a141a;
+  --color-bg-elevated: #321820;
+  --color-bg-dialog: #221014;
+  --color-bg-footer: #0c0406;
+  --color-accent: #fa586a;
+  --color-accent-hover: #ff6b7c;
+  --color-accent-mid: #fa2d48;
+  --color-accent-warm: #d60017;
+  --color-on-accent: #ffffff;
+  --color-text-primary: #fff5f6;
+  --color-text-muted: #d4a8ae;
+  --color-text-dim: #8a5c64;
+  --color-border: #4a2830;
+  --color-border-hover: #623840;
+  --color-overlay: #ffc9d0;
+}
+
+html[data-palette="coal"] {
+  --color-bg: #0c1410;
+  --color-bg-sidebar: #142018;
+  --color-bg-card: #142018;
+  --color-bg-sunken: #142018;
+  --color-bg-raised: #1c2e22;
+  --color-bg-card-hover: #18261c;
+  --color-bg-elevated: #1c2e22;
+  --color-bg-dialog: #142018;
+  --color-bg-footer: #08100c;
+  --color-accent: #1ed760;
+  --color-accent-hover: #3be477;
+  --color-accent-mid: #1ed760;
+  --color-accent-warm: #1abc54;
+  --color-on-accent: #000000;
+  --color-text-primary: #eef8f0;
+  --color-text-muted: #8fb89a;
+  --color-text-dim: #5a7a64;
+  --color-border: #1e3a28;
+  --color-border-hover: #2c5440;
+  --color-overlay: #b8ffcc;
+}
+
+html[data-palette="atelier"] {
+  --color-bg: #141310;
+  --color-bg-sidebar: #1e1c18;
+  --color-bg-card: #1e1c18;
+  --color-bg-sunken: #1e1c18;
+  --color-bg-raised: #2a2720;
+  --color-bg-card-hover: #24211c;
+  --color-bg-elevated: #2a2720;
+  --color-bg-dialog: #1e1c18;
+  --color-bg-footer: #0e0d0b;
+  --color-accent: #f7f4ef;
+  --color-accent-hover: #ffffff;
+  --color-accent-mid: #f7f4ef;
+  --color-accent-warm: #edeae4;
+  --color-on-accent: #141310;
+  --color-text-primary: #f7f4ef;
+  --color-text-muted: #c4bdb0;
+  --color-text-dim: #8a8478;
+  --color-border: #3a362c;
+  --color-border-hover: #524c40;
+  --color-overlay: #f4ead8;
+}
+
+html[data-palette="gift"] {
+  --color-bg: #16110e;
+  --color-bg-sidebar: #221a16;
+  --color-bg-card: #221a16;
+  --color-bg-sunken: #221a16;
+  --color-bg-raised: #2e241c;
+  --color-bg-card-hover: #281e18;
+  --color-bg-elevated: #2e241c;
+  --color-bg-dialog: #221a16;
+  --color-bg-footer: #100c0a;
+  --color-accent: #d4c4a8;
+  --color-accent-hover: #e2d4bc;
+  --color-accent-mid: #c9b896;
+  --color-accent-warm: #b08968;
+  --color-on-accent: #1a1410;
+  --color-text-primary: #f6eadc;
+  --color-text-muted: #c4b098;
+  --color-text-dim: #8a7460;
+  --color-border: #3e3228;
+  --color-border-hover: #564438;
+  --color-overlay: #f0e0c8;
+}
+
+html[data-palette="flow"] {
+  --color-bg: #120a1c;
+  --color-bg-sidebar: #1c122c;
+  --color-bg-card: #1c122c;
+  --color-bg-sunken: #1c122c;
+  --color-bg-raised: #2a183c;
+  --color-bg-card-hover: #221634;
+  --color-bg-elevated: #2a183c;
+  --color-bg-dialog: #1c122c;
+  --color-bg-footer: #0c0614;
+  --color-accent: #a238ff;
+  --color-accent-hover: #b45cff;
+  --color-accent-mid: #d000c8;
+  --color-accent-warm: #ff0092;
+  --color-on-accent: #ffffff;
+  --color-text-primary: #f4eaff;
+  --color-text-muted: #b89ad0;
+  --color-text-dim: #7a5c98;
+  --color-border: #3c2858;
+  --color-border-hover: #543870;
+  --color-overlay: #e0c4ff;
+}
+
+html:is(
+  [data-palette="gallery"],
+  [data-palette="day"],
+  [data-palette="envelope"],
+  [data-palette="iris"]
+) {
+  color-scheme: light;
+  --scrim: color-mix(in srgb, var(--color-text-primary) 72%, transparent);
+  --scrim-soft: color-mix(in srgb, var(--color-text-primary) 42%, transparent);
+}
+
+html:is(
+  [data-palette="gallery"],
+  [data-palette="day"],
+  [data-palette="envelope"],
+  [data-palette="iris"]
+)
+  .lp-hero-prompt,
+html:is(
+  [data-palette="gallery"],
+  [data-palette="day"],
+  [data-palette="envelope"],
+  [data-palette="iris"]
+)
+  .lp-hero-prompt:focus-within {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-accent) 18%, transparent),
+    0 22px 48px -18px color-mix(in srgb, var(--color-accent-warm) 32%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--color-overlay) 6%, transparent);
+}
+
+html[data-palette="gallery"] {
+  --color-bg: #f0e8ea;
+  --color-bg-sidebar: #f7f2f3;
+  --color-bg-card: #f7f2f3;
+  --color-bg-sunken: #e6dcde;
+  --color-bg-raised: #fffafa;
+  --color-bg-card-hover: #efe6e8;
+  --color-bg-elevated: #fffafa;
+  --color-bg-dialog: #f7f2f3;
+  --color-bg-footer: #e4d8da;
+  --color-accent: #fa586a;
+  --color-accent-hover: #ff6b7c;
+  --color-accent-mid: #fa2d48;
+  --color-accent-warm: #d60017;
+  --color-on-accent: #ffffff;
+  --color-text-primary: #1c1214;
+  --color-text-muted: #6a5458;
+  --color-text-dim: #8e787c;
+  --color-border: #d4c0c4;
+  --color-border-hover: #b89aa0;
+  --color-overlay: #3a181c;
+}
+
+html[data-palette="day"] {
+  --color-bg: #f2f2f2;
+  --color-bg-sidebar: #fafafa;
+  --color-bg-card: #fafafa;
+  --color-bg-sunken: #e8e8e8;
+  --color-bg-raised: #ffffff;
+  --color-bg-card-hover: #f0f0f0;
+  --color-bg-elevated: #ffffff;
+  --color-bg-dialog: #fafafa;
+  --color-bg-footer: #e6e6e6;
+  --color-accent: #111111;
+  --color-accent-hover: #2a2a2a;
+  --color-accent-mid: #1a1a1a;
+  --color-accent-warm: #2a2a2a;
+  --color-on-accent: #ffffff;
+  --color-text-primary: #111111;
+  --color-text-muted: #5c5c5c;
+  --color-text-dim: #8a8a8a;
+  --color-border: #d0d0d0;
+  --color-border-hover: #b0b0b0;
+  --color-overlay: #000000;
+}
+
+html[data-palette="day"] body::before {
+  content: none;
+}
+
+html[data-palette="envelope"] {
+  --color-bg: #e8e2d4;
+  --color-bg-sidebar: #f3eee4;
+  --color-bg-card: #f3eee4;
+  --color-bg-sunken: #ddd6c8;
+  --color-bg-raised: #faf7ef;
+  --color-bg-card-hover: #ebe4d6;
+  --color-bg-elevated: #faf7ef;
+  --color-bg-dialog: #f3eee4;
+  --color-bg-footer: #dcd4c4;
+  --color-accent: #8f6a3e;
+  --color-accent-hover: #a67c4a;
+  --color-accent-mid: #a67c4a;
+  --color-accent-warm: #c4956a;
+  --color-on-accent: #fff8ee;
+  --color-text-primary: #241c14;
+  --color-text-muted: #6a5a44;
+  --color-text-dim: #8a7860;
+  --color-border: #c8b89a;
+  --color-border-hover: #a89474;
+  --color-overlay: #2a2014;
+}
+
+html[data-palette="iris"] {
+  --color-bg: #ece6f4;
+  --color-bg-sidebar: #f5f0fa;
+  --color-bg-card: #f5f0fa;
+  --color-bg-sunken: #ddd4ea;
+  --color-bg-raised: #fcf9ff;
+  --color-bg-card-hover: #ebe4f4;
+  --color-bg-elevated: #fcf9ff;
+  --color-bg-dialog: #f5f0fa;
+  --color-bg-footer: #e0d6ee;
+  --color-accent: #7a28e8;
+  --color-accent-hover: #8c44f0;
+  --color-accent-mid: #c020c0;
+  --color-accent-warm: #e01080;
+  --color-on-accent: #ffffff;
+  --color-text-primary: #1a1024;
+  --color-text-muted: #6a5878;
+  --color-text-dim: #8a7898;
+  --color-border: #c8b8dc;
+  --color-border-hover: #a894c4;
+  --color-overlay: #2a1840;
+}
+
 .lp-accent-gradient {
   background-image: linear-gradient(
     118deg,
@@ -72,8 +390,8 @@
 .lp-stage-wash {
   background-image: radial-gradient(
     95% 75% at 50% 32%,
-    color-mix(in srgb, var(--color-accent-warm) 10%, transparent) 0%,
-    color-mix(in srgb, var(--color-accent) 4%, transparent) 44%,
+    color-mix(in srgb, var(--color-accent-warm) 18%, transparent) 0%,
+    color-mix(in srgb, var(--color-accent) 10%, transparent) 44%,
     transparent 72%
   );
 }
@@ -167,18 +485,20 @@ body * {
 
 /* Home question: spoken, not a marketing banner. The gold field stays the memorable thing. */
 .lp-home-question {
-  font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
-  line-height: 1.15;
+  font-size: clamp(2rem, 1.45rem + 2.2vw, 2.85rem);
+  line-height: 1.12;
   font-weight: 600;
-  letter-spacing: -0.028em;
+  letter-spacing: -0.032em;
   text-wrap: balance;
 }
 
-/* Idea text is the song starting to exist. Style lines stay a step quieter. */
-.lp-idea-type {
-  font-size: 1.125rem;
-  line-height: 1.55;
-  letter-spacing: -0.012em;
+::selection {
+  background: color-mix(in srgb, var(--color-accent) 28%, transparent);
+  color: var(--color-text-primary);
+}
+
+.lp-hero-prompt textarea {
+  caret-color: var(--color-accent);
 }
 
 /* Home idea is the first line of the song. Larger than create, still Golos. */
@@ -417,6 +737,50 @@ html[data-qualify-hold] dialog * {
   }
 }
 
+/* Generating cover: the song is already a pulse, not a spinner. */
+.lp-eq {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.2rem;
+  height: 28%;
+  min-height: 0.75rem;
+  max-height: 1.375rem;
+}
+
+.lp-eq-bar {
+  width: 0.1875rem;
+  height: 100%;
+  border-radius: 999px;
+  background-color: currentColor;
+  transform-origin: center bottom;
+  animation: lp-eq 0.95s var(--ease-move) infinite;
+}
+
+.lp-eq-bar:nth-child(1) {
+  animation-delay: 0ms;
+}
+
+.lp-eq-bar:nth-child(2) {
+  height: 72%;
+  animation-delay: 160ms;
+}
+
+.lp-eq-bar:nth-child(3) {
+  height: 88%;
+  animation-delay: 280ms;
+}
+
+@keyframes lp-eq {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
 .lp-skeleton {
   border-radius: var(--radius-lg);
   background-color: color-mix(in srgb, var(--color-overlay) 6%, transparent);
@@ -497,6 +861,11 @@ html[data-qualify-hold] dialog * {
   transition: transform var(--duration-move) var(--ease-move);
 }
 
+.lp-cover-live {
+  transform: scale(1.04);
+  box-shadow: 0 18px 40px -16px color-mix(in srgb, var(--color-accent-warm) 50%, transparent);
+}
+
 .lp-player-bar {
   position: fixed;
   z-index: 40;
@@ -507,10 +876,14 @@ html[data-qualify-hold] dialog * {
   border: 1px solid color-mix(in srgb, var(--color-overlay) 10%, transparent);
   border-radius: var(--radius-xl);
   background-color: var(--color-bg-card);
+  background-image: radial-gradient(
+    90% 160% at 6% 50%,
+    color-mix(in srgb, var(--cover-from, var(--color-accent)) 16%, transparent),
+    transparent 58%
+  );
   transition:
     left var(--duration-move) var(--ease-move),
     right var(--duration-move) var(--ease-move);
-  animation: lp-player-in var(--duration-move) var(--ease-move);
 }
 
 html[data-player] .lp-support-dock {
@@ -688,17 +1061,6 @@ html[data-player] .lp-support-dock {
   }
 }
 
-@keyframes lp-player-in {
-  from {
-    opacity: 0;
-    transform: translateY(0.75rem);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @keyframes lp-status-sweep {
   from {
     transform: translateX(-120%);
@@ -759,14 +1121,23 @@ html[data-player] .lp-support-dock {
     scroll-behavior: auto;
   }
   .lp-spin,
+  .lp-eq-bar,
   .lp-auth-dialog,
   .lp-auth-dialog::backdrop,
   .lp-boot-glow {
     animation: none !important;
   }
+  .lp-eq-bar {
+    transform: none;
+  }
   .lp-sidebar-rail,
   .lp-sidebar-mark,
   .lp-sidebar-toggle {
+    transition: none;
+  }
+  .lp-cover-live {
+    transform: none;
+    box-shadow: none;
     transition: none;
   }
   .lp-cta,

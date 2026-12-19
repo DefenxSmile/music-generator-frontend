@@ -15,6 +15,21 @@ describe("StyleField", () => {
     expect(onChange).toHaveBeenCalledWith("поп");
   });
 
+  it("keeps a gap under the section title when nested", () => {
+    render(
+      <StyleField
+        value="танцевальная"
+        hideLabel
+        onChange={() => undefined}
+        onKeyDown={() => undefined}
+      />,
+    );
+
+    const field = screen.getByRole("textbox");
+    expect(field.className).toContain("mt-2");
+    expect(field.parentElement?.className).toContain("px-0");
+  });
+
   it("removes the tag on a second click", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();

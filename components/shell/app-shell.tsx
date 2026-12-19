@@ -19,7 +19,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const showAccount = onAuthStep && isAuthenticated(status);
 
   return (
-    <div className="flex min-h-[100dvh]">
+    <div className="relative z-10 flex min-h-[100dvh]">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-[100] focus:rounded-lg focus:bg-bg-card focus:px-3 focus:py-2 focus:text-sm"

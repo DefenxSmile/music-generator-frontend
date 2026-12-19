@@ -10,7 +10,6 @@ export function ComposerSection({
   open,
   onOpenChange,
   summary,
-  hero = false,
   children,
 }: {
   title: string;
@@ -18,8 +17,6 @@ export function ComposerSection({
   onOpenChange: (open: boolean) => void;
   /** Quiet one-line preview when collapsed. */
   summary?: string;
-  /** Idea-level weight: more air, stronger title. */
-  hero?: boolean;
   children: ReactNode;
 }) {
   return (
@@ -30,7 +27,7 @@ export function ComposerSection({
         onClick={() => onOpenChange(!open)}
         className={cn(
           "flex w-full items-start justify-between gap-3 px-3.5 text-left outline-none transition-colors duration-150 hover:bg-overlay/[0.03] focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-overlay/30",
-          hero ? "py-3" : "py-2.5",
+          open ? "pb-0 pt-3.5" : "py-3.5",
         )}
       >
         <span className="min-w-0 flex-1">
@@ -38,7 +35,9 @@ export function ComposerSection({
             {title}
           </span>
           {!open && summary ? (
-            <span className="mt-1 block truncate text-sm text-text-muted">{summary}</span>
+            <span className="mt-2 block truncate text-[0.9375rem] leading-relaxed text-text-muted">
+              {summary}
+            </span>
           ) : null}
         </span>
         <ChevronDown
@@ -50,7 +49,7 @@ export function ComposerSection({
           strokeWidth={1.75}
         />
       </button>
-      {open ? <div className="pb-1.5">{children}</div> : null}
+      {open ? <div className="px-3.5 pb-3.5">{children}</div> : null}
     </div>
   );
 }

@@ -23,7 +23,7 @@ export function AdvancedOptions({
         aria-expanded={open}
         aria-controls="advanced-options-panel"
         onClick={() => setOpen((current) => !current)}
-        className="flex w-full items-center justify-between gap-3 px-3.5 py-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="flex w-full items-center justify-between gap-3 px-3.5 py-3.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         <span className="lp-composer-label">Расширенные настройки</span>
         <ChevronDown

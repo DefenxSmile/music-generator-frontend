@@ -6,7 +6,7 @@ import { cn } from "@/utils/cn";
 import { generationStatusLabel, isActiveGenerationStatus } from "@/utils/generation-status";
 import { songLine, songTitle } from "@/utils/song-label";
 import { styleCoverId } from "@/utils/song-styles";
-import { formatClock } from "@/utils/song-visual";
+import { coverLayoutId, formatClock } from "@/utils/song-visual";
 
 export function GenerationRow({
   generation,
@@ -41,9 +41,10 @@ export function GenerationRow({
       >
         <MediaFrame
           toneId={coverId}
+          layoutId={coverLayoutId(generation.id)}
           busy={active}
           disabled={failed}
-          className="size-11"
+          className="size-12 sm:size-14"
         />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[0.9375rem] font-medium text-text-primary">

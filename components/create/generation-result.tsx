@@ -1,6 +1,7 @@
 "use client";
 
 import { Download } from "lucide-react";
+import { AnimatePresence } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { DownloadPaywallDialog } from "@/components/create/download-paywall-dialog";
 import { PreviewPlayerBar } from "@/components/create/preview-player-bar";
@@ -16,7 +17,7 @@ import {
 } from "@/utils/generation-status";
 import { styleCoverId } from "@/utils/song-styles";
 import { songLine, songTitle } from "@/utils/song-label";
-import { formatClock } from "@/utils/song-visual";
+import { coverLayoutId, coverStageStyle, formatClock } from "@/utils/song-visual";
 
 function pauseAudio(audio: HTMLAudioElement | null) {
   if (!audio) return;
@@ -120,78 +121,85 @@ export function GenerationResult({ generation }: { generation: Generation }) {
   const statusLabel = generationStatusLabel(generation.status);
 
   return (
-    <div className={selected ? "pb-28" : undefined}>
-      <ul aria-busy={active} className="flex flex-col">
-        <li className="border-b border-overlay/8 py-4">
-          <div className="flex items-start gap-4">
-            <MediaFrame
-              toneId={coverId}
-              corner={active ? undefined : clock}
-              busy={active}
-              playing={playing && selected}
-              onClick={active ? undefined : choose}
-              label={playing && selected ? `Пауза: ${title}` : `Слушать: ${title}`}
-              className="size-24 sm:size-[7.5rem]"
-            />
-            <div className="min-w-0 flex-1">
-              <p className="flex min-h-7 min-w-0 items-center">
-                <span className="truncate text-[1.0625rem] font-medium leading-6 tracking-[-0.01em] text-text-primary sm:text-lg">
-                  {title}
-                </span>
-              </p>
-              <p className="mt-0.5 flex h-5 min-w-0 items-center gap-2 text-xs text-text-muted">
-                {active ? (
-                  <>
-                    <span aria-hidden className="size-1.5 shrink-0 animate-pulse rounded-full bg-accent" />
-                    <span className="text-text-muted">{statusLabel}</span>
-                  </>
-                ) : (
-                  <>
-                    {style ? <span className="min-w-0 truncate">{style}</span> : null}
-                    <span className="ml-auto shrink-0 tabular-nums text-text-dim">{clock}</span>
-                  </>
-                )}
-              </p>
-              <div
-                className={cn("lp-song-actions", active && "invisible")}
-                aria-hidden={active || undefined}
+    <div className={cn("relative", selected && "pb-28")}>
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 rounded-xl"
+        style={coverStageStyle(coverId)}
+      />
+      <article aria-busy={active} className="relative py-6 sm:py-8">
+        <div className="flex items-start gap-5 sm:gap-6">
+          <MediaFrame
+            toneId={coverId}
+            layoutId={coverLayoutId(generation.id)}
+            corner={active ? undefined : clock}
+            busy={active}
+            playing={playing && selected}
+            onClick={active ? undefined : choose}
+            label={playing && selected ? `Пауза: ${title}` : `Слушать: ${title}`}
+            className="size-32 sm:size-40"
+          />
+          <div className="min-w-0 flex-1 pt-1">
+            <p className="flex min-w-0 items-center">
+              <span className="truncate text-xl font-semibold leading-7 tracking-[-0.022em] text-text-primary sm:text-[1.75rem] sm:leading-8">
+                {title}
+              </span>
+            </p>
+            <p className="mt-1 flex min-h-5 min-w-0 items-center gap-2 text-sm text-text-muted">
+              {active ? (
+                <>
+                  <span aria-hidden className="size-1.5 shrink-0 animate-pulse rounded-full bg-accent" />
+                  <span className="text-text-muted">{statusLabel}</span>
+                </>
+              ) : (
+                <>
+                  {style ? <span className="min-w-0 truncate">{style}</span> : null}
+                  <span className="ml-auto shrink-0 tabular-nums text-text-dim">{clock}</span>
+                </>
+              )}
+            </p>
+            <div
+              className={cn("lp-song-actions mt-2", active && "invisible")}
+              aria-hidden={active || undefined}
+            >
+              <Button href="/release" variant="quiet" size="sm" disabled={active}>
+                Выпустить
+              </Button>
+              <Button
+                type="button"
+                variant="quiet"
+                size="sm"
+                disabled={active}
+                onClick={() => setPaywallOpen(true)}
               >
-                <Button href="/release" variant="quiet" size="sm" disabled={active}>
-                  Выпустить
-                </Button>
-                <Button
-                  type="button"
-                  variant="quiet"
-                  size="sm"
-                  disabled={active}
-                  onClick={() => setPaywallOpen(true)}
-                >
-                  <Download aria-hidden className="size-3.5" strokeWidth={1.75} />
-                  Скачать
-                </Button>
-              </div>
+                <Download aria-hidden className="size-3.5" strokeWidth={1.75} />
+                Скачать
+              </Button>
             </div>
           </div>
-          {active ? <div aria-hidden className="lp-status-rail" /> : null}
-        </li>
-      </ul>
+        </div>
+        {active ? <div aria-hidden className="lp-status-rail mt-5" /> : null}
+      </article>
       {active ? <p className="sr-only">{statusLabel}</p> : null}
       {failedAudio ? (
         <p role="alert" className="mt-3 text-sm text-text-muted">
           Аудио не загрузилось. Ссылка временная, обновите страницу.
         </p>
       ) : null}
-      {selected && ready ? (
-        <PreviewPlayerBar
-          title={title}
-          coverId={coverId}
-          current={current}
-          duration={duration || durationHint}
-          playing={playing}
-          onToggle={togglePlayback}
-          onSeek={seek}
-        />
-      ) : null}
+      <AnimatePresence>
+        {selected && ready ? (
+          <PreviewPlayerBar
+            key={generation.id}
+            title={title}
+            coverId={coverId}
+            current={current}
+            duration={duration || durationHint}
+            playing={playing}
+            onToggle={togglePlayback}
+            onSeek={seek}
+          />
+        ) : null}
+      </AnimatePresence>
       {ready && generation.audioUrl ? (
         <audio
           ref={audioRef}
@@ -218,16 +226,14 @@ export function GenerationResult({ generation }: { generation: Generation }) {
 
 export function GenerationResultSkeleton() {
   return (
-    <ul aria-busy="true" aria-label="Загружаем песню" className="flex flex-col">
-      <li className="border-b border-overlay/8 py-4">
-        <div className="flex items-start gap-4">
-          <span className="lp-skeleton size-24 shrink-0 rounded-[var(--radius-xl)] sm:size-[7.5rem]" />
-          <div className="min-w-0 flex-1 space-y-2">
-            <span className="lp-skeleton block h-6 w-2/3 rounded-md" />
-            <span className="lp-skeleton block h-4 w-1/3 rounded-md" />
-          </div>
+    <article aria-busy="true" aria-label="Загружаем песню" className="relative py-6 sm:py-8">
+      <div className="flex items-start gap-5 sm:gap-6">
+        <span className="lp-skeleton size-32 shrink-0 rounded-[var(--radius-xl)] sm:size-40" />
+        <div className="min-w-0 flex-1 space-y-2 pt-1">
+          <span className="lp-skeleton block h-7 w-2/3 rounded-md sm:h-8" />
+          <span className="lp-skeleton block h-5 w-1/3 rounded-md" />
         </div>
-      </li>
-    </ul>
+      </div>
+    </article>
   );
 }

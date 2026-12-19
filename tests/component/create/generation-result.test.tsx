@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { GenerationResult } from "@/components/create/generation-result";
 import type { Generation } from "@/types/generation";
@@ -58,6 +59,23 @@ describe("GenerationResult", () => {
     expect(screen.getAllByText("upbeat Russian pop-rock")).toHaveLength(1);
     expect(screen.queryByText("Песня в работе")).toBeNull();
     expect(container.querySelector(".lp-status-rail")).not.toBeNull();
+    expect(container.querySelector(".lp-eq")).not.toBeNull();
+    expect(container.querySelectorAll(".lp-eq-bar")).toHaveLength(3);
+    expect(container.querySelector("img")?.getAttribute("src")).toBe("/assets/covers/pop.webp");
+  });
+
+  it("opens the player when you listen", async () => {
+    const user = userEvent.setup();
+    renderResult(
+      generation({
+        status: "READY",
+        audioUrl: "https://example.com/track.mp3",
+      }),
+    );
+    expect(document.querySelector(".lp-player-bar")).toBeNull();
+    await user.click(screen.getByRole("button", { name: /Слушать:/ }));
+    expect(document.querySelector(".lp-player-bar")).not.toBeNull();
+    expect(document.documentElement.hasAttribute("data-player")).toBe(true);
   });
 
   it("unlocks quiet actions when audio is ready", () => {
@@ -69,7 +87,9 @@ describe("GenerationResult", () => {
     );
     expect(screen.getAllByRole("link", { name: "Выпустить" })).toHaveLength(1);
     expect(screen.getAllByRole("button", { name: "Скачать" })).toHaveLength(1);
-    expect(screen.getAllByRole("button", { name: /Слушать:/ })).toHaveLength(1);
+    const cover = screen.getByRole("button", { name: /Слушать:/ });
+    expect(cover).toBeInTheDocument();
+    expect(cover.className).toMatch(/size-32/);
   });
 
   it("does not render expired songs", () => {

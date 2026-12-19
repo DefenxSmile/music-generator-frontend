@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import userEvent from "@testing-library/user-event";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { SongComposer } from "@/components/create/song-composer";
 import { emptySongDraft } from "@/utils/song-draft";
 
@@ -22,6 +23,10 @@ vi.mock("@/hooks/use-create-generation", () => ({
 }));
 
 describe("SongComposer", () => {
+  afterEach(() => {
+    sessionStorage.clear();
+  });
+
   it("keeps the create action immediately under the fields, with the panel continuing below", () => {
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     const { container } = render(
@@ -39,5 +44,32 @@ describe("SongComposer", () => {
     expect(create.compareDocumentPosition(fill!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.getByText("О чём песня").className).toContain("lp-composer-label");
     expect(screen.getByText("Стили").className).toContain("lp-composer-label");
+  });
+
+  it("keeps the idea field on the same inset in simple and advanced", async () => {
+    const user = userEvent.setup();
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(
+      <QueryClientProvider client={client}>
+        <SongComposer
+          draft={{ ...emptySongDraft(), idea: "песня про розы детским женским голосом" }}
+          onDraft={() => undefined}
+        />
+      </QueryClientProvider>,
+    );
+
+    const simple = screen.getByRole("textbox", { name: "О чём песня" });
+    expect(simple.className).toContain("px-0");
+    expect(simple.className).toContain("min-h-36");
+
+    await user.click(screen.getByRole("button", { name: "Расширенный" }));
+
+    const advanced = screen.getByRole("textbox", { name: "О чём песня" });
+    expect(advanced.className).toContain("px-0");
+    expect(advanced.className).toContain("min-h-36");
+    expect(advanced.className).toContain("text-[0.9375rem]");
+    expect(screen.getByPlaceholderText("поп, гитара, тёплый вокал…").className).toContain(
+      "text-[0.9375rem]",
+    );
   });
 });

@@ -1,9 +1,12 @@
 "use client";
 
 import { Pause, Play, SkipBack, SkipForward } from "lucide-react";
+import { motion } from "motion/react";
+import type { CSSProperties } from "react";
 import { IconButton } from "@/components/ui/icon-button";
 import { MediaFrame } from "@/components/ui/media-frame";
-import { formatClock } from "@/utils/song-visual";
+import { cn } from "@/utils/cn";
+import { coverPalette, formatClock } from "@/utils/song-visual";
 
 /** Rounded player inset from the screen edges. The played part sits between the times. */
 export function PreviewPlayerBar({
@@ -30,10 +33,17 @@ export function PreviewPlayerBar({
   const progress = duration > 0 ? Math.min(1, current / duration) : 0;
 
   return (
-    <div className="lp-player-bar">
+    <motion.div
+      className="lp-player-bar"
+      style={{ "--cover-from": coverPalette(coverId).from } as CSSProperties}
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: 12 }}
+      transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}
+    >
       <div className="grid h-full grid-cols-[minmax(0,1fr)_minmax(9rem,1.6fr)_minmax(0,1fr)] items-center gap-3 px-4 sm:px-5">
         <div className="flex min-w-0 items-center gap-3">
-          <MediaFrame toneId={coverId} className="size-10" />
+          <MediaFrame toneId={coverId} className="size-12" />
           <span className="truncate text-sm font-medium text-text-primary">{title}</span>
         </div>
         <div className="flex min-w-0 flex-col items-center gap-1">
@@ -48,7 +58,12 @@ export function PreviewPlayerBar({
               onClick={onToggle}
               aria-label={playing ? `Пауза: ${title}` : `Слушать: ${title}`}
               aria-pressed={playing}
-              className="grid size-10 place-items-center rounded-full bg-text-primary text-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className={cn(
+                "grid size-10 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                playing
+                  ? "lp-accent-gradient lp-cta text-on-accent"
+                  : "bg-text-primary text-bg",
+              )}
             >
               {playing ? (
                 <Pause aria-hidden className="size-4 fill-current" />
@@ -89,6 +104,6 @@ export function PreviewPlayerBar({
         </div>
         <span aria-hidden />
       </div>
-    </div>
+    </motion.div>
   );
 }

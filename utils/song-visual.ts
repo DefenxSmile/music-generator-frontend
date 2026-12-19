@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 /** Cover washes: clear hue on top, dark stop below — no muddy mid-gray. */
 const TONES = [
   { from: "#e08a3a", to: "#3a180c" },
@@ -17,10 +19,26 @@ function hash(seed: string): number {
   return value >>> 0;
 }
 
+export function coverPalette(id: string): { from: string; to: string } {
+  return TONES[hash(id) % TONES.length];
+}
+
 /** Stable tint for a song until a real picture replaces the frame. */
 export function coverTone(id: string): { backgroundImage: string } {
-  const tone = TONES[hash(id) % TONES.length];
-  return { backgroundImage: `linear-gradient(148deg, ${tone.from}, ${tone.to})` };
+  const { from, to } = coverPalette(id);
+  return { backgroundImage: `linear-gradient(148deg, ${from}, ${to})` };
+}
+
+/** Soft room light from the cover — Apple Music / Spotify trick, our tones. */
+export function coverStageStyle(id: string): CSSProperties {
+  const { from } = coverPalette(id);
+  return {
+    backgroundImage: `radial-gradient(85% 80% at 12% 18%, color-mix(in srgb, ${from} 28%, transparent), transparent 68%)`,
+  };
+}
+
+export function coverLayoutId(songId: string): string {
+  return `cover-${songId}`;
 }
 
 export function formatClock(seconds: number): string {

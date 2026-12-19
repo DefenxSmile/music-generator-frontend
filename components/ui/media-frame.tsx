@@ -1,14 +1,29 @@
-import { LoaderCircle, Pause, Play } from "lucide-react";
+"use client";
+
+import { Play } from "lucide-react";
+import { motion } from "motion/react";
 import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@/utils/cn";
+import { coverImageSrc } from "@/utils/cover-image";
 import { coverTone } from "@/utils/song-visual";
+
+function CoverEqualizer({ tinted }: { tinted: boolean }) {
+  return (
+    <span aria-hidden className={cn("lp-eq", tinted ? "text-white/80" : "text-text-muted")}>
+      <span className="lp-eq-bar" />
+      <span className="lp-eq-bar" />
+      <span className="lp-eq-bar" />
+    </span>
+  );
+}
 
 /**
  * One frame for a song cover, a clip poster, and a social still.
- * Color wash by id until a picture is passed as children.
+ * Genre still from toneId, or a picture as children; otherwise a color wash.
  */
 export function MediaFrame({
   toneId,
+  layoutId,
   corner,
   busy = false,
   playing = false,
@@ -19,6 +34,7 @@ export function MediaFrame({
   children,
 }: {
   toneId?: string;
+  layoutId?: string;
   corner?: string;
   busy?: boolean;
   playing?: boolean;
@@ -28,32 +44,39 @@ export function MediaFrame({
   className?: string;
   children?: ReactNode;
 }) {
-  const tinted = Boolean(toneId) && !children;
-  const style: CSSProperties | undefined = tinted && toneId ? coverTone(toneId) : undefined;
+  const artSrc = children ? undefined : toneId ? coverImageSrc(toneId) : undefined;
+  const hasPicture = Boolean(children || artSrc);
+  const wash = Boolean(toneId) && !hasPicture;
+  const style: CSSProperties | undefined = wash && toneId ? coverTone(toneId) : undefined;
   const face = (
     <>
-      {children ? <span className="absolute inset-0">{children}</span> : null}
-      {children ? null : busy ? (
-        <LoaderCircle
-          aria-hidden
-          className={cn("lp-spin size-5", tinted ? "text-white/80" : "text-text-muted")}
-          strokeWidth={1.75}
+      {artSrc ? (
+        <img
+          src={artSrc}
+          alt=""
+          draggable={false}
+          className="pointer-events-none absolute inset-0 size-full object-cover"
         />
       ) : null}
-      {onClick && !busy ? (
-        <span className="absolute bottom-2 left-2 grid size-7 place-items-center rounded-full bg-black/45">
-          {playing ? (
-            <Pause aria-hidden className="size-3 fill-white text-white" />
-          ) : (
-            <Play aria-hidden className="ml-px size-3 fill-white text-white" />
-          )}
+      {children ? <span className="absolute inset-0">{children}</span> : null}
+      {busy && hasPicture ? <span aria-hidden className="absolute inset-0 z-[1] bg-black/35" /> : null}
+      {busy ? (
+        <span className="relative z-[2]">
+          <CoverEqualizer tinted={wash || hasPicture} />
+        </span>
+      ) : null}
+      {onClick && !busy && !playing ? (
+        <span className="absolute inset-0 z-[2] grid place-items-center">
+          <span className="grid size-[30%] min-h-8 min-w-8 max-h-12 max-w-12 place-items-center rounded-full bg-black/45">
+            <Play aria-hidden className="ml-px size-[42%] min-h-3 min-w-3 fill-white text-white" />
+          </span>
         </span>
       ) : null}
       {corner ? (
         <span
           className={cn(
-            "absolute right-2.5 bottom-3.5 text-[0.6875rem] tabular-nums leading-none",
-            tinted ? "text-white/80" : "text-text-dim",
+            "absolute right-2.5 bottom-3.5 z-[2] text-[0.6875rem] tabular-nums leading-none",
+            wash || hasPicture ? "text-white/80" : "text-text-dim",
           )}
         >
           {corner}
@@ -62,16 +85,17 @@ export function MediaFrame({
     </>
   );
   const classes = cn(
-    "relative grid shrink-0 place-items-center overflow-hidden rounded-xl border border-overlay/10 bg-bg-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-    playing && "border-accent/70",
+    "relative grid shrink-0 place-items-center overflow-hidden rounded-xl border border-overlay/10 bg-bg-elevated transition-[transform,box-shadow,border-color] duration-300 ease-[var(--ease-move)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+    playing && "lp-cover-live border-accent/70",
     disabled && "opacity-50",
     className,
   );
 
   if (onClick) {
     return (
-      <button
+      <motion.button
         type="button"
+        layoutId={layoutId}
         onClick={onClick}
         disabled={disabled}
         aria-label={label}
@@ -80,13 +104,13 @@ export function MediaFrame({
         className={classes}
       >
         {face}
-      </button>
+      </motion.button>
     );
   }
 
   return (
-    <span aria-hidden style={style} className={classes}>
+    <motion.span aria-hidden layoutId={layoutId} style={style} className={classes}>
       {face}
-    </span>
+    </motion.span>
   );
 }

@@ -22,8 +22,8 @@ describe("ComposerField", () => {
     expect(field.className).toContain("overscroll-contain");
   });
 
-  it("sets idea type larger than a lyrics field", () => {
-    render(
+  it("uses the same type size as a lyrics field", () => {
+    const { rerender } = render(
       <ComposerField
         id="song-idea"
         label="О чём песня"
@@ -32,11 +32,28 @@ describe("ComposerField", () => {
         minHeightClass="min-h-28"
         onChange={() => undefined}
         onKeyDown={() => undefined}
-        idea
       />,
     );
 
-    expect(screen.getByRole("textbox", { name: "О чём песня" }).className).toContain("lp-idea-type");
+    expect(screen.getByRole("textbox", { name: "О чём песня" }).className).toContain(
+      "text-[0.9375rem]",
+    );
+
+    rerender(
+      <ComposerField
+        id="song-lyrics"
+        label="Текст песни"
+        value=""
+        placeholder=""
+        minHeightClass="min-h-16"
+        onChange={() => undefined}
+        onKeyDown={() => undefined}
+      />,
+    );
+
+    expect(screen.getByRole("textbox", { name: "Текст песни" }).className).toContain(
+      "text-[0.9375rem]",
+    );
   });
 
   it("keeps idea text flush when the writing sheet already pads the block", () => {
@@ -50,7 +67,6 @@ describe("ComposerField", () => {
         onChange={() => undefined}
         onKeyDown={() => undefined}
         hideLabel
-        idea
         flush
       />,
     );

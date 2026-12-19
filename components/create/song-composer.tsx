@@ -170,7 +170,6 @@ export function SongComposer({
                 open={ideaOpen}
                 onOpenChange={setIdeaOpen}
                 summary={previewLine(draft.idea, "Добавьте идею")}
-                hero
               >
                 <ComposerField
                   id="song-idea"
@@ -179,9 +178,9 @@ export function SongComposer({
                   onChange={(idea) => onDraft({ ...draft, idea })}
                   onKeyDown={onKeyDown}
                   placeholder={placeholder}
-                  minHeightClass="min-h-28"
+                  minHeightClass="min-h-36"
                   hideLabel
-                  idea
+                  flush
                 />
               </ComposerSection>
             ) : (
@@ -196,7 +195,6 @@ export function SongComposer({
                   placeholder={placeholder}
                   minHeightClass="min-h-36"
                   hideLabel
-                  idea
                   flush
                 />
               </div>
@@ -243,6 +241,7 @@ export function SongComposer({
                       minHeightClass="min-h-16"
                       maxHeightClass="max-h-48"
                       hideLabel
+                      flush
                       footer={
                         <div
                           aria-hidden
