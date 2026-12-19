@@ -31,7 +31,7 @@ import { PROMPT_MAX } from "@/utils/hero-idea";
 import { rememberLead } from "@/utils/lead";
 import { shouldOpenPaywall } from "@/utils/paywall";
 import { isAuthenticated, isLoggedOut, isSessionLoading } from "@/utils/session-status";
-import { composePrompt, promptFits } from "@/utils/song-draft";
+import { composePrompt, draftForComposerMode, promptFits } from "@/utils/song-draft";
 import { cn } from "@/utils/cn";
 
 function previewLine(value: string, empty: string): string {
@@ -63,23 +63,22 @@ export function SongComposer({
 
   const quote = useQuery(generationQuoteQueryOptions(isAuthenticated(status)));
   const create = useCreateGeneration();
-  const prompt = composePrompt(draft);
+  const prompt = composePrompt(draft, mode);
   const tooLong = prompt.length > PROMPT_MAX;
   const advanced = mode === "advanced";
 
   useEffect(() => {
-    if (!modeReady.current) {
-      modeReady.current = true;
-      const next = resolveComposerMode(draft.lyrics, readComposerMode());
-      setMode(next);
-      if (next === "advanced" && draft.lyrics.trim()) setLyricsSectionOpen(true);
+    if (modeReady.current) return;
+    modeReady.current = true;
+    const next = resolveComposerMode(draft.lyrics, readComposerMode());
+    setMode(next);
+    if (next === "simple") {
+      const stripped = draftForComposerMode(draft, "simple");
+      if (stripped !== draft) onDraft(stripped);
       return;
     }
-    if (draft.lyrics.trim()) {
-      setMode("advanced");
-      setLyricsSectionOpen(true);
-    }
-  }, [draft.lyrics]);
+    if (draft.lyrics.trim()) setLyricsSectionOpen(true);
+  }, [draft, onDraft]);
 
   function onModeChange(next: ComposerMode) {
     setMode(next);
@@ -87,9 +86,11 @@ export function SongComposer({
     if (next === "advanced") {
       setIdeaOpen(true);
       setStyleOpen(true);
-    } else {
-      setLyricsOpen(false);
+      return;
     }
+    setLyricsOpen(false);
+    const stripped = draftForComposerMode(draft, "simple");
+    if (stripped !== draft) onDraft(stripped);
   }
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -97,18 +98,22 @@ export function SongComposer({
     const value = prompt.trim();
     if (!value || tooLong || isSessionLoading(status) || generationBusy) return;
     if (isLoggedOut(status)) {
-      rememberLead("auth", null, value);
+      rememberLead("auth", { idea: value });
       openAuth({ intent: "create", next: createWorkspaceHref() });
       return;
     }
     if (!quote.data?.sufficient) {
+      rememberLead("payment");
       setPaywallOpen(true);
       return;
     }
     if (create.isPending) return;
     create.mutate(value, {
       onError: (error) => {
-        if (shouldOpenPaywall(error)) setPaywallOpen(true);
+        if (shouldOpenPaywall(error)) {
+          rememberLead("payment");
+          setPaywallOpen(true);
+        }
       },
     });
   }
@@ -117,7 +122,7 @@ export function SongComposer({
     if (isSessionLoading(status)) return;
     if (isLoggedOut(status)) {
       const idea = draft.idea.trim();
-      rememberLead("auth", null, idea || undefined);
+      rememberLead("auth", { idea: idea || undefined });
       openAuth({ next: createWorkspaceHref() });
       return;
     }
@@ -151,7 +156,7 @@ export function SongComposer({
       : null;
 
   const canSubmit =
-    promptFits(draft) &&
+    promptFits(draft, mode) &&
     !isSessionLoading(status) &&
     !create.isPending &&
     !generationBusy &&

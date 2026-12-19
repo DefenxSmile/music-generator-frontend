@@ -21,7 +21,7 @@ export function useCreateGeneration() {
         queryClient.invalidateQueries({ queryKey: queryKeys.quote }),
         queryClient.invalidateQueries({ queryKey: queryKeys.me }),
       ]);
-      rememberLead("generation", null, generation.prompt);
+      rememberLead("generation", { idea: generation.prompt });
       router.replace(createWorkspaceHref(generation.id));
     },
   });

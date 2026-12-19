@@ -1,6 +1,6 @@
 # Как получить `TELEGRAM_*` для support
 
-Эти переменные ставятся **только на Java** (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_SUPPORT_CHAT_ID`). Фронты их не читают.
+Заявки после квалификации и сообщения из формы поддержки идут в **один канал** с Next: `TELEGRAM_BOT_TOKEN` и `TELEGRAM_LEADS_CHAT_ID` (если пусто — `TELEGRAM_SUPPORT_CHAT_ID`) в `.env` приложения. Java `POST /api/v1/support/contact` по-прежнему вызывается; если там Telegram не настроен, форма всё равно считается отправленной.
 
 ## 1. Создать бота
 
@@ -43,25 +43,16 @@ curl -X POST "https://api.telegram.org/bot<TELEGRAM_BOT_TOKEN>/sendMessage" \
 
 Сообщение должно появиться в чате.
 
-## 5. Прописать на Java
+## 5. Прописать на Next, не дублировать на Java
 
-В `.env` бекенда:
+В `.env` приложения:
 
 ```bash
 TELEGRAM_BOT_TOKEN=...
-TELEGRAM_SUPPORT_CHAT_ID=...
+TELEGRAM_LEADS_CHAT_ID=...
 ```
 
-В `application.yml` уже есть:
-
-```yaml
-app:
-  telegram:
-    bot-token: ${TELEGRAM_BOT_TOKEN:}
-    support-chat-id: ${TELEGRAM_SUPPORT_CHAT_ID:}
-```
-
-Перезапусти Java. Без этих значений `POST /api/v1/support/contact` отвечает `503`.
+Тот же бот и чат обслуживают заявки после квалификации и форму поддержки. Если те же значения стоят на Java, каждое сообщение из виджета придёт дважды. Java `POST /api/v1/support/contact` без `TELEGRAM_*` отвечает `503` — форма всё равно успешна, пока Next доставил тикет.
 
 ## 6. CORS
 

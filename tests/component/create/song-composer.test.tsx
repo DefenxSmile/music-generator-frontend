@@ -72,4 +72,32 @@ describe("SongComposer", () => {
       "text-[0.9375rem]",
     );
   });
+
+  it("drops lyrics when switching to simple so the next song follows the idea", async () => {
+    const user = userEvent.setup();
+    const onDraft = vi.fn();
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    sessionStorage.setItem("lp_composer_mode", "advanced");
+    render(
+      <QueryClientProvider client={client}>
+        <SongComposer
+          draft={{
+            ...emptySongDraft(),
+            idea: "песня про розы",
+            lyrics: "куплет про розы детским голосом",
+          }}
+          onDraft={onDraft}
+        />
+      </QueryClientProvider>,
+    );
+
+    expect(await screen.findByRole("textbox", { name: "Текст песни" })).toHaveValue(
+      "куплет про розы детским голосом",
+    );
+
+    await user.click(screen.getByRole("button", { name: "Простой" }));
+    expect(onDraft).toHaveBeenCalledWith(
+      expect.objectContaining({ idea: "песня про розы", lyrics: "" }),
+    );
+  });
 });

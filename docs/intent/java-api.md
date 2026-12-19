@@ -87,7 +87,8 @@ Cookie ставит Java на свой хост; фронт её не читае
 Успех `200`: `{ "ok": true }`.  
 Нет `TELEGRAM_BOT_TOKEN` / `TELEGRAM_SUPPORT_CHAT_ID` → `503` `SUPPORT_NOT_CONFIGURED` «Канал поддержки не настроен.»  
 Сбой Telegram → `502` `SUPPORT_DELIVERY_FAILED`.  
-Лимит с одного IP → `429`.
+Лимит с одного IP → `429`.  
+Приложение параллельно шлёт тикет в Next `POST /api/crm/support` (тот же ops-чат, что заявки). Форма успешна, если принял хотя бы один канал. На Java тот же Telegram не дублировать.
 
 ## Профиль и баланс
 

@@ -1,4 +1,5 @@
 import type { SongDraft, VocalGender } from "@/types/song-draft";
+import type { ComposerMode } from "@/utils/composer-mode";
 import { PROMPT_MAX } from "@/utils/hero-idea";
 import { expandStyleForPrompt, songStyleByLegacyId } from "@/utils/song-styles";
 import { prefixedKey } from "@/utils/storage-prefix";
@@ -27,14 +28,21 @@ function genderLabel(gender: VocalGender): string {
   return gender === "male" ? "мужской" : "женский";
 }
 
+/** Simple mode does not carry lyrics: the pipeline writes words from the idea. */
+export function draftForComposerMode(draft: SongDraft, mode: ComposerMode): SongDraft {
+  if (mode !== "simple" || !draft.lyrics) return draft;
+  return { ...draft, lyrics: "" };
+}
+
 /** Always Russian vocals — no language control in the UI. */
-export function composePrompt(draft: SongDraft): string {
-  const idea = draft.idea.trim();
-  const lyrics = draft.lyrics.trim();
-  const style = expandStyleForPrompt(draft.style);
+export function composePrompt(draft: SongDraft, mode: ComposerMode = "advanced"): string {
+  const working = draftForComposerMode(draft, mode);
+  const idea = working.idea.trim();
+  const lyrics = working.lyrics.trim();
+  const style = expandStyleForPrompt(working.style);
   const parts: string[] = [
     "Язык вокала: русский.",
-    `Голос: ${genderLabel(draft.vocalGender)}.`,
+    `Голос: ${genderLabel(working.vocalGender)}.`,
   ];
   if (style) parts.push(`Стиль: ${style}.`);
   if (idea) parts.push(`Идея:\n${idea}`);
@@ -42,9 +50,10 @@ export function composePrompt(draft: SongDraft): string {
   return parts.join("\n\n");
 }
 
-export function promptFits(draft: SongDraft): boolean {
-  const hasContent = Boolean(draft.idea.trim() || draft.lyrics.trim());
-  const prompt = composePrompt(draft);
+export function promptFits(draft: SongDraft, mode: ComposerMode = "advanced"): boolean {
+  const working = draftForComposerMode(draft, mode);
+  const hasContent = Boolean(working.idea.trim() || working.lyrics.trim());
+  const prompt = composePrompt(working, mode);
   return hasContent && prompt.length > 0 && prompt.length <= PROMPT_MAX;
 }
 

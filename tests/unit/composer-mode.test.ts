@@ -7,7 +7,7 @@ describe("resolveComposerMode", () => {
     expect(resolveComposerMode("  ", "advanced")).toBe("advanced");
   });
 
-  it("opens advanced when the draft already has lyrics", () => {
-    expect(resolveComposerMode("[Verse]\nстрока", "simple")).toBe("advanced");
+  it("does not force advanced when leftover lyrics sit in the draft", () => {
+    expect(resolveComposerMode("[Verse]\nстрока", "simple")).toBe("simple");
   });
 });

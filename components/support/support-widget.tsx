@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Support contact → Java `POST /api/v1/support/contact` → Telegram.
+ * Support contact → Next Telegram ops chat, and Java `POST /api/v1/support/contact`.
  * Layout follows ViralThumblify: phone sheet, desktop popover, quick topics, honeypot.
  * The dock stays pointer-events-none so a closed panel does not cover the page.
  */

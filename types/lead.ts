@@ -1,12 +1,20 @@
 import type { MarketingAttributionParams } from "@/types/marketing";
 import type { ContentPlace, GiftOccasion, SongJob } from "@/types/qualification";
+import type { YougileFunnelStage } from "@/utils/yougile-funnel-stage";
 
 /**
- * Local lead snapshot for a later worker.
- * YouGile, Excel, and the Yandex Metrika pixel are not called from here.
- * Nothing in this object is sent to the Java API.
+ * Local lead snapshot. YouGile reads it through same-origin `POST /api/crm/yougile`.
+ * Nothing here is sent to the Java API. Excel and the Metrika pixel are still later.
  */
-export type LeadStep = "idea" | "auth" | "qualified" | "generation";
+export type LeadStep =
+  "idea" | "auth" | "signup" | "qualified" | "generation" | "active" | "payment";
+
+export type RememberLeadInput = {
+  javaUserId?: string | null;
+  idea?: string;
+  email?: string | null;
+  skipped?: boolean;
+};
 
 export type LeadSnapshot = {
   savedAt: string;
@@ -16,5 +24,9 @@ export type LeadSnapshot = {
   giftOccasion: GiftOccasion | null;
   contentPlace: ContentPlace | null;
   javaUserId: string | null;
+  email: string | null;
   attribution: MarketingAttributionParams;
+  yougileTaskId: string | null;
+  yougileStage: YougileFunnelStage | null;
+  qualificationSkipped: boolean | null;
 };

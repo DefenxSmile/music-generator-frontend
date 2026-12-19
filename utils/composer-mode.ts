@@ -24,8 +24,7 @@ export function persistComposerMode(mode: ComposerMode): void {
   }
 }
 
-/** Open advanced when the draft already carries lyrics. */
-export function resolveComposerMode(lyrics: string, stored: ComposerMode): ComposerMode {
-  if (lyrics.replace(/\r\n/g, "\n").trim()) return "advanced";
+/** Tab is the stored choice. Lyrics from a previous advanced pass must not force the tab. */
+export function resolveComposerMode(_lyrics: string, stored: ComposerMode): ComposerMode {
   return stored;
 }

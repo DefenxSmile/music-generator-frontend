@@ -34,6 +34,8 @@ jobs:
           # Re-create the Pages site if it was never enabled (private free orgs cannot).
           enablement: true
       - run: npm ci
+      - name: Static export cannot include Route Handlers
+        run: rm -rf app/api
       - run: npm run build
         env:
           GITHUB_PAGES: "1"

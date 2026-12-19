@@ -12,6 +12,7 @@ import type { SongDraft } from "@/types/song-draft";
 import { persistHeroIdea, resolveInitialIdea } from "@/utils/hero-idea";
 import { isActiveGenerationStatus } from "@/utils/generation-status";
 import { isAuthenticated } from "@/utils/session-status";
+import { readComposerMode } from "@/utils/composer-mode";
 import {
   applyGenerationLyrics,
   descriptionDraft,
@@ -53,6 +54,11 @@ export function CreateWorkspace() {
   }, [id]);
 
   useEffect(() => {
+    if (!id) return;
+    if (readComposerMode() === "simple") {
+      if (generation.data?.lyrics) lyricsAppliedForId.current = id;
+      return;
+    }
     const applied = applyGenerationLyrics(
       draft,
       id,

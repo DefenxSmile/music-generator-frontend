@@ -17,6 +17,7 @@ import {
 } from "@/utils/generation-status";
 import { styleCoverId } from "@/utils/song-styles";
 import { songLine, songTitle } from "@/utils/song-label";
+import { rememberLead } from "@/utils/lead";
 import { coverLayoutId, coverStageStyle, formatClock } from "@/utils/song-visual";
 
 function pauseAudio(audio: HTMLAudioElement | null) {
@@ -72,6 +73,7 @@ export function GenerationResult({ generation }: { generation: Generation }) {
     }
     void audio.play().catch(() => setFailedAudio(true));
     setPlaying(true);
+    rememberLead("active");
   }
 
   function togglePlayback() {
@@ -148,7 +150,10 @@ export function GenerationResult({ generation }: { generation: Generation }) {
             <p className="mt-1 flex min-h-5 min-w-0 items-center gap-2 text-sm text-text-muted">
               {active ? (
                 <>
-                  <span aria-hidden className="size-1.5 shrink-0 animate-pulse rounded-full bg-accent" />
+                  <span
+                    aria-hidden
+                    className="size-1.5 shrink-0 animate-pulse rounded-full bg-accent"
+                  />
                   <span className="text-text-muted">{statusLabel}</span>
                 </>
               ) : (
@@ -170,7 +175,10 @@ export function GenerationResult({ generation }: { generation: Generation }) {
                 variant="quiet"
                 size="sm"
                 disabled={active}
-                onClick={() => setPaywallOpen(true)}
+                onClick={() => {
+                  rememberLead("payment");
+                  setPaywallOpen(true);
+                }}
               >
                 <Download aria-hidden className="size-3.5" strokeWidth={1.75} />
                 Скачать

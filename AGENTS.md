@@ -25,7 +25,7 @@ GitHub Actions (`.github/workflows/ci.yml`) на `main` и на pull request г�
 
 ## Папки
 
-- `app/` — только маршруты: страница монтирует один экран. `/`, `/create`, `/video`, `/release`, `/plans`, `/auth/*`, `/generations`, `/generations/song`
+- `app/` — маршруты экранов: страница монтирует один экран. `/`, `/create`, `/video`, `/release`, `/plans`, `/auth/*`, `/generations`, `/generations/song`. YouGile CRM — `app/api/crm/yougile`; тикеты поддержки — `app/api/crm/support` (не Java `/api/v1`). На GitHub Pages этот каталог вырезается.
 - `components/` — один компонент на файл, по областям: `shell`, `auth`, `create`, `song`, `plans`, `soon`, `ui`. В корень `components/` новые файлы не класть
 - `hooks/` — один хук на файл. Экраны не собирают `queryKey` сами
 - `requests/` — HTTP и опции TanStack Query, по одному ресурсу на файл
@@ -34,6 +34,7 @@ GitHub Actions (`.github/workflows/ci.yml`) на `main` и на pull request г�
 - `docs/intent/java-api.md` — контракт Java, как он есть в коде
 - `docs/intent/session.md` — сессия end-to-end и чеклист CORS/cookie
 - `docs/intent/product.md` — версии продукта, активация и экраны онбординга
+- `docs/intent/yougile.md` — воронка YouGile и `YOUGILE_API_KEY`
 - `docs/decisions/` — принятые решения, в том числе регистрация без подтверждения почты
 - `.cursor/rules/project-memory.mdc` — уже принятые решения
 - `.cursor/rules/ui-quality.mdc` и `.cursor/skills/ui-quality/SKILL.md` — планка интерфейса на каждую правку вёрстки и новую фичу

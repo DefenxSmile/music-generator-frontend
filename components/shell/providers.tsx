@@ -9,6 +9,7 @@ import { SessionLifecycle } from "@/components/shell/session-lifecycle";
 import { QualificationDialog } from "@/components/auth/qualification-dialog";
 import { SupportLauncherProvider } from "@/components/support/support-launcher-context";
 import { PaletteSync } from "@/components/shell/palette-sync";
+import { YougileLeadSync } from "@/components/shell/yougile-lead-sync";
 import { SupportWidgetApp } from "@/components/support/support-widget-app";
 import { makeQueryClient } from "@/requests/query-client";
 
@@ -19,6 +20,7 @@ export function Providers({ children }: { children: ReactNode }) {
       <LayoutGroup>
         <QueryClientProvider client={client}>
           <PaletteSync />
+          <YougileLeadSync />
           <SessionLifecycle />
           <SupportLauncherProvider>
             <AuthDialogProvider>

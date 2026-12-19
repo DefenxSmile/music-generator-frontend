@@ -3,6 +3,7 @@ import {
   applyGenerationLyrics,
   composePrompt,
   descriptionDraft,
+  draftForComposerMode,
   emptySongDraft,
   promptFits,
 } from "@/utils/song-draft";
@@ -25,6 +26,20 @@ describe("composePrompt", () => {
     );
   });
 
+  it("omits lyrics in simple mode so the pipeline follows the idea", () => {
+    const draft = {
+      ...emptySongDraft(),
+      idea: "песня про розы",
+      lyrics: "куплет про розы",
+      style: "поп",
+    };
+    const simple = composePrompt(draft, "simple");
+    expect(simple).toContain("Идея:\nпесня про розы");
+    expect(simple).not.toContain("Текст песни");
+    expect(simple).not.toContain("куплет про розы");
+    expect(composePrompt(draft, "advanced")).toContain("куплет про розы");
+  });
+
   it("keeps lyrics as-is when there is no idea", () => {
     expect(
       composePrompt({
@@ -42,6 +57,14 @@ describe("composePrompt", () => {
         "Текст песни, оставь его как есть:\nкуплет\nприпев",
       ].join("\n\n"),
     );
+  });
+});
+
+describe("draftForComposerMode", () => {
+  it("drops lyrics in simple and keeps them in advanced", () => {
+    const draft = { ...emptySongDraft(), idea: "розы", lyrics: "куплет" };
+    expect(draftForComposerMode(draft, "simple").lyrics).toBe("");
+    expect(draftForComposerMode(draft, "advanced").lyrics).toBe("куплет");
   });
 });
 

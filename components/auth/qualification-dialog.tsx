@@ -65,10 +65,14 @@ export function QualificationDialog() {
     }
   }, [blocked, open, status]);
 
-  function dismiss() {
+  function finish(skipped: boolean) {
     if (!readQualificationDone()) {
       markQualificationDone();
-      rememberLead("qualified", me.data?.id ?? null);
+      rememberLead("qualified", {
+        javaUserId: me.data?.id ?? null,
+        email: me.data?.email ?? null,
+        skipped,
+      });
     }
     setReleased(true);
     document.documentElement.removeAttribute("data-qualify-hold");
@@ -96,7 +100,7 @@ export function QualificationDialog() {
   return (
     <Modal
       open={open}
-      onClose={dismiss}
+      onClose={() => {}}
       dismissable={false}
       labelledBy="qualify-dialog-title"
       className="max-h-[min(40rem,calc(100dvh-2rem))] overflow-y-auto"
@@ -113,7 +117,7 @@ export function QualificationDialog() {
       ) : null}
       <button
         type="button"
-        onClick={dismiss}
+        onClick={() => finish(true)}
         className="absolute right-3.5 top-3.5 cursor-pointer rounded-lg px-2.5 py-1.5 text-sm text-text-dim transition-colors duration-150 hover:bg-overlay/10 hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         Пропустить
@@ -162,7 +166,7 @@ export function QualificationDialog() {
                 setStep("detail");
                 return;
               }
-              dismiss();
+              finish(false);
             }}
           >
             {primaryLabel}

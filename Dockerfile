@@ -24,6 +24,7 @@ ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     PORT=3000 \
     HOSTNAME=0.0.0.0
+# YOUGILE_API_KEY is runtime-only (POST /api/crm/yougile). Do not bake it into the image.
 RUN addgroup -g 1001 -S nodejs && adduser -S nextjs -u 1001
 COPY --from=builder --chown=nextjs:nodejs /web/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /web/.next/static ./.next/static
